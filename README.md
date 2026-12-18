@@ -14,4 +14,12 @@ Deux populations qui se maintiennent dans un même milieu peuvent réagir diffé
 
 Le [solveur](01_Theory/README.md) reproduit les exemples du manuscrit. Le [protocole exploratoire](02_Preregistration/README.md) compare six modèles sur des données simulées. La réponse moyenne aux défis y prédit mieux la continuité que la couverture au seuil choisi. Cette comparaison devra accompagner les essais sur des populations observées.
 
-Les [données externes](04_Real_Data/README.md) permettent d’examiner deux questions distinctes. Les effectifs de Claude Conjectures renseignent sur la fréquence de traces observées chez des coraux. Les catalogues Gaia, Euclid et DESI permettent de comparer des objets voisins sur le ciel. Un test temporel destiné aux courbes de lumière de Roman et Rubin a été éprouvé sur deux séries simulées. La validation empirique de VDT reste ouverte.
+## Sept hypothèses et données externes
+
+Les [programmes H1 à H7](02_Preregistration/H1-H7.md) comparent des modèles sur des unités réservées ou des mesures appariées. Chaque hypothèse dispose d’un scénario simulé avec signal et d’un contrôle. La validation biologique reste ouverte.
+
+L’[analyse des 270 fiches Claude Conjectures](06_Results/catalogue.md) distingue les observations rapportées des travaux envisagés. Onze rapprochements lexicaux ont fait l’objet d’une relecture ciblée. Le [registre par fiche](06_Results/catalogue.csv) conserve les résultats et les empreintes des pages.
+
+Après les comparaisons spatiales de Gaia, Euclid et DESI, les [observations de Roman et Rubin](06_Results/observations.md) permettent d’examiner des variations dans le temps. Roman fournit 24 visites de M13. Rubin suit un objet en quatre bandes. Les deux analyses portent sur la photométrie et gardent une interprétation distincte de celle des tests du vivant.
+
+[Reproduire les analyses](07_Replication/extension.md) · [Code](05_Code/) · [Vérifications automatiques](https://github.com/dalozedidier-dot/VDT/actions)

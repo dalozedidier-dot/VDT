@@ -2,3 +2,8 @@ __pycache__/
 .venv/
 cache/
 *.pyc
+/bundle/
+/received/
+/offline.json
+/hypotheses.json
+/tests.log

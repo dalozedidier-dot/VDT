@@ -23,3 +23,9 @@ L’[analyse des 270 fiches Claude Conjectures](06_Results/catalogue.md) disting
 Après les comparaisons spatiales de Gaia, Euclid et DESI, les [observations de Roman et Rubin](06_Results/observations.md) permettent d’examiner des variations dans le temps. Roman fournit 24 visites de M13. Rubin suit un objet en quatre bandes. Les deux analyses portent sur la photométrie et gardent une interprétation distincte de celle des tests du vivant.
 
 [Reproduire les analyses](07_Replication/extension.md) · [Code](05_Code/) · [Vérifications automatiques](https://github.com/dalozedidier-dot/VDT/actions)
+
+## Deux archives GitHub Actions
+
+Télécharger **vdt-complet** pour consulter le manuscrit, les protocoles, le code, les résultats des cinq observatoires et le registre des 270 fiches. Le dossier [06_Results](06_Results/) contient les résultats de référence. Dans l’archive, execution contient le journal des tests, les sorties recalculées, la synthèse du registre et la provenance. [Vérifier une archive](07_Replication/README.md).
+
+Le fichier **vdt-offline** conserve les deux sorties JSON des calculs hors ligne.

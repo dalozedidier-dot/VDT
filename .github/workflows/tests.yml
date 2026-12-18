@@ -2,12 +2,15 @@ name: VDT
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+  actions: read
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
@@ -15,20 +18,36 @@ jobs:
         shell: bash
       - run: python 05_Code/run.py --out offline.json
       - run: python 05_Code/hypotheses.py > hypotheses.json
+      - name: Publier les calculs hors ligne
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-offline
+          if-no-files-found: error
+          path: |
+            offline.json
+            hypotheses.json
       - run: python 05_Code/bundle.py build
-      - uses: actions/upload-artifact@v4
+      - name: Publier le dossier scientifique
+        id: complete
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: vdt-complet
           path: bundle/
           if-no-files-found: error
-      - uses: actions/download-artifact@v4
-        with:
-          name: vdt-complet
-          path: received
-      - run: python 05_Code/bundle.py verify received
-      - uses: actions/upload-artifact@v4
-        with:
-          name: vdt-offline
-          path: |
-            offline.json
-            hypotheses.json
+      - name: Contrôler le ZIP publié et les empreintes des fichiers
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.complete.outputs.artifact-id }}
+          DIGEST: ${{ steps.complete.outputs.artifact-digest }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          test -n "$DIGEST"
+          curl --silent --show-error --fail --location --retry 5 --retry-all-errors --max-time 60 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+            -o complete.zip
+          echo "${DIGEST#sha256:}  complete.zip" | sha256sum --check
+          python -m zipfile -e complete.zip received
+          cmp bundle/SHA256SUMS.json received/SHA256SUMS.json
+          python 05_Code/bundle.py verify received

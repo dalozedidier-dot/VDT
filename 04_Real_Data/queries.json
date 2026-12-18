@@ -1,0 +1,18 @@
+{
+  "gaia": [
+    "https://gea.esac.esa.int/tap-server/tap/sync",
+    "SELECT TOP 4000 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',56.75,24.12,0.5)) AND ruwe<1.4 AND phot_g_mean_mag<18 ORDER BY source_id"
+  ],
+  "eu": [
+    "https://eas.esac.esa.int/tap-server/tap/sync",
+    "SELECT TOP 2500 object_id,right_ascension,declination,position_angle,ellipticity FROM q1.mer_catalogue WHERE right_ascension BETWEEN 61 AND 61.2 AND declination BETWEEN -48.1 AND -47.9 AND extended_prob>0.95 AND ellipticity BETWEEN 0.2 AND 0.9 AND position_angle IS NOT NULL ORDER BY object_id"
+  ],
+  "desi": [
+    "https://datalab.noirlab.edu/tap/sync",
+    "SELECT TOP 2500 targetid,mean_fiber_ra,mean_fiber_dec,z FROM desi_dr1.zpix WHERE spectype='GALAXY' AND zwarn=0 AND survey='main' AND mean_fiber_ra BETWEEN 149 AND 151 AND mean_fiber_dec BETWEEN 1 AND 3 AND z BETWEEN 0.05 AND 0.8 ORDER BY targetid"
+  ],
+  "gaia3": [
+    "https://gea.esac.esa.int/tap-server/tap/sync",
+    "SELECT TOP 4000 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',56.75,24.12,0.5)) AND ruwe<1.4 AND phot_g_mean_mag<18 ORDER BY source_id"
+  ]
+}

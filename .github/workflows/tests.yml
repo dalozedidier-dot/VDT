@@ -54,3 +54,22 @@ jobs:
           python -m zipfile -e complete.zip received
           cmp bundle/SHA256SUMS.json received/SHA256SUMS.json
           python 05_Code/bundle.py verify received
+  supernovae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pandas astropy
+      - name: Recalculer les intersections et les modèles sur les catalogues publics
+        working-directory: 09_Cosmologie
+        run: |
+          python scripts/sightlines.py "$RUNNER_TEMP/catalogues" --out "$RUNNER_TEMP/calcul"
+          python scripts/audit_rays.py "$RUNNER_TEMP/catalogues" "$RUNNER_TEMP/calcul"

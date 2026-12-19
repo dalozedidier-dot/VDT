@@ -4,6 +4,8 @@ Exploratory quantitative tests of whether progressive gravitational organization
 
 [Résultats et reproduction des tests avec covariance complète et témoins synthétiques](Tests.md). Le script du démarrage rapide conserve le calcul préliminaire.
 
+[Croisement Pantheon+ et DESIVAST sur les données observées](Supernovae.md)
+
 ## Hypotheses
 
 - **H1** — Spatial organization: at comparable mean density, different configurations (voids vs dense regions, cosmic web morphology) produce systematically different cosmological observables beyond λCDM simulation predictions.
@@ -38,7 +40,7 @@ python -X utf8 scripts/geometric_consistency_desi_dr2.py
 
 1. Download DESI DR2 BAO mean/covariance files into `data/desi_bao_dr2/`.
 2. Extend the integrated consistency test to nonzero spatial curvature.
-3. Cross-match Pantheon+ SNe positions with DESIVAST voids and ASTRA web classifications in overlapping footprints.
+3. Extend the Pantheon+ and DESIVAST comparison with the angular mask and ASTRA classifications.
 4. Control for known effects (lensing, peculiar velocities, selection biases) using public mocks where available.
 5. Compare residuals to predictions from standard N-body / relativistic simulations.
 

@@ -26,7 +26,7 @@ Après les comparaisons spatiales de Gaia, Euclid et DESI, les [observations de 
 
 ## Extension cosmologique
 
-Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le rôle de l’histoire des vides reste à tester.
+Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le [croisement de Pantheon+ avec DESIVAST](09_Cosmologie/Supernovae.md) identifie 50 trajets à travers les vides intérieurs. Sur les 45 objets du même relevé, la longueur du plus grand segment ne procure aucun gain prédictif stable. Le rôle de l’histoire des vides reste à tester.
 
 ## Deux archives GitHub Actions
 

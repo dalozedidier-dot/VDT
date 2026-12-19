@@ -33,7 +33,7 @@ def main():
     dh = DATA[:, 3]
 
     # Simple pairwise differences
-    print("Interval | ΔDM_obs | ΔDM_recon (trap) | relative | approx σ")
+    print("Interval | delta_DM_obs | delta_DM_recon (trap) | relative | approx sigma")
     print("-" * 60)
 
     for i in range(len(z) - 1):

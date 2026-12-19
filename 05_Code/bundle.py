@@ -52,7 +52,7 @@ def build():
     fresh.mkdir(parents=True)
     names = subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
     for name in names:
-        if not re.match(r'^(0[1-8]_\w+/|README\.md$|VDT_v0\.8\.pdf$|requirements\.txt$)',name):
+        if not re.match(r'^(0[1-9]_\w+/|README\.md$|VDT_v0\.8\.pdf$|requirements\.txt$)',name):
             continue
         target = dst/name
         target.parent.mkdir(parents=True, exist_ok=True)

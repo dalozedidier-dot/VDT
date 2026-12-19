@@ -26,7 +26,7 @@ Après les comparaisons spatiales de Gaia, Euclid et DESI, les [observations de 
 
 ## Extension cosmologique
 
-Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Le script DESI DR2 vérifie la cohérence géométrique des distances sur cinq intervalles avec des incertitudes approximatives. Le rôle de l’histoire des vides reste à tester.
+Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le rôle de l’histoire des vides reste à tester.
 
 ## Deux archives GitHub Actions
 

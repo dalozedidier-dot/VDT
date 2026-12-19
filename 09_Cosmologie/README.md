@@ -19,8 +19,8 @@ Exploratory quantitative tests of whether progressive gravitational organization
 ## Quick start
 
 ```bash
-git clone https://github.com/dalozedidier-dot/cosmological-organization-hypothesis.git
-cd cosmological-organization-hypothesis
+git clone https://github.com/dalozedidier-dot/VDT.git
+cd VDT/09_Cosmologie
 pip install -r requirements.txt
 python scripts/geometric_consistency_desi_dr2.py
 ```
@@ -40,4 +40,4 @@ python scripts/geometric_consistency_desi_dr2.py
 4. Control for known effects (lensing, peculiar velocities, selection biases) using public mocks where available.
 5. Compare residuals to predictions from standard N-body / relativistic simulations.
 
-See issues for planned tests.
+[Retour au cadre VDT](../README.md)

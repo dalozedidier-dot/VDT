@@ -24,6 +24,10 @@ Après les comparaisons spatiales de Gaia, Euclid et DESI, les [observations de 
 
 [Reproduire les analyses](07_Replication/extension.md) · [Code](05_Code/) · [Vérifications automatiques](https://github.com/dalozedidier-dot/VDT/actions)
 
+## Extension cosmologique
+
+Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Le script DESI DR2 vérifie la cohérence géométrique des distances sur cinq intervalles avec des incertitudes approximatives. Le rôle de l’histoire des vides reste à tester.
+
 ## Deux archives GitHub Actions
 
 Télécharger **vdt-complet** pour consulter le manuscrit, les protocoles, le code, les résultats des cinq observatoires et le registre des 270 fiches. Le dossier [06_Results](06_Results/) contient les résultats de référence. Dans l’archive, execution contient le journal des tests, les sorties recalculées, la synthèse du registre et la provenance. [Vérifier une archive](07_Replication/README.md).

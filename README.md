@@ -30,6 +30,8 @@ Dans les [relevés du projet Portal](10_Ecologie/README.md), six relevés antér
 
 ## Extension cosmologique
 
+Le [test de l’accélération cosmique](09_Cosmologie/acceleration/README.md) confronte la dynamique de deux régions aux distances de Pantheon+ et aux mesures de DESI DR2.
+
 Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le [croisement de Pantheon+ avec DESIVAST](09_Cosmologie/Supernovae.md) identifie 50 trajets à travers les vides intérieurs. Sur les 45 objets du même relevé, la longueur du plus grand segment ne procure aucun gain prédictif stable. Le rôle de l’histoire des vides reste à tester.
 
 ## Exécuter une analyse sur GitHub
@@ -43,6 +45,7 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 | [DESI DR2 et historicité](https://github.com/dalozedidier-dot/VDT/actions/workflows/cosmologie-desi.yml) | Distances, covariance et témoins synthétiques | vdt-desi |
 | [Pantheon+ et DESIVAST](https://github.com/dalozedidier-dot/VDT/actions/workflows/supernovae.yml) | Téléchargement des catalogues, calcul et contrôle des trajets | vdt-supernovae |
 | [Écologie de Portal](https://github.com/dalozedidier-dot/VDT/actions/workflows/ecologie-portal.yml) | Six espèces et parcelles réservées | vdt-portal |
+| [Accélération cosmique](https://github.com/dalozedidier-dot/VDT/actions/workflows/acceleration.yml) | Contraste régional et expansion | vdt-acceleration |
 | [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
 
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).

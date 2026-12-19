@@ -1,5 +1,7 @@
 # Hypothèse de transformation organisationnelle cosmologique
 
+Le [test de l’accélération cosmique](acceleration/README.md) confronte la dynamique de deux régions aux distances de Pantheon+ et aux mesures de DESI DR2.
+
 Exploratory quantitative tests of whether progressive gravitational organization of the Universe (voids, filaments, curvature persistence) produces measurable effects on geometric observables or the expansion history beyond standard homogeneous models.
 
 [Résultats et reproduction des tests avec covariance complète et témoins synthétiques](Tests.md). Le script du démarrage rapide conserve le calcul préliminaire.

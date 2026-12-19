@@ -36,8 +36,9 @@ jobs:
           persist-credentials: false
       - run: python -m pip install -r requirements.txt pandas
       - run: python 10_Ecologie/portal.py cache/portal --check
+      - run: python 10_Ecologie/milieu.py cache/portal --check
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: vdt-portal
-          path: 10_Ecologie/portal.csv
+          path: 10_Ecologie/*.csv
           if-no-files-found: error

@@ -32,3 +32,11 @@ git -C cache/portal checkout 18698ae96b0b2d47a88fdb3e0116af0aac75f834
 python -m pip install -r requirements.txt pandas
 python 10_Ecologie/portal.py cache/portal --check
 ~~~
+
+## Température, précipitations et végétation
+
+Le [contrôle environnemental](milieu.csv) reprend le même découpage par année et parcelle. La température et les précipitations proviennent des 60 jours précédant la date de référence du septième relevé lunaire. Une journée exige au moins 22 observations horaires et une fenêtre au moins 57 journées exploitables. Le dernier indice de végétation MODIS utilisé date de 30 à 75 jours avant cette référence. Ces variables décrivent le site, sans mesurer les ressources propres à chaque parcelle.
+
+Avec la coupure de 2010 et les contrôles météo, le score de Brier passe de 0,09867 à 0,09359 sur 3 114 prévisions quand on ajoute l’histoire. Avec MODIS en plus, il passe de 0,10106 à 0,09512 sur 1 824 prévisions. Les échantillons ne sont pas identiques. Les termes quadratique et cubique ajoutés au compte courant transformé n’améliorent aucun des cinq scores agrégés. Ce contrôle de non-linéarité ne suffit pas à reconnaître ou à exclure un verrouillage. Les modèles de cette extension standardisent les variables sur l’apprentissage.
+
+Lancer « python 10_Ecologie/milieu.py cache/portal --check » après récupération de la version indiquée plus haut.

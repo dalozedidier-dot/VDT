@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '09_Cosmologie/acceleration/*.py'
+      - '!09_Cosmologie/acceleration/externe.py'
       - '09_Cosmologie/acceleration/resultats.json'
       - '09_Cosmologie/bao/**'
       - '09_Cosmologie/scripts/bao_test.py'

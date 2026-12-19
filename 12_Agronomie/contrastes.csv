@@ -1,0 +1,9 @@
+dataset,dose,pairs,mean_delta,median_delta,positive
+payne.wheat,70,120,2.7555,2.79,119
+payne.wheat,140,120,3.509666667,3.385,118
+payne.wheat,210,120,3.62125,3.535,118
+gomez.multilocsplitplot,30,3,1885.166667,1879.166667,3
+gomez.multilocsplitplot,60,3,2518.333333,2463.666667,3
+gomez.multilocsplitplot,90,3,3259.944444,3217.666667,3
+gomez.multilocsplitplot,120,3,3131.555556,3609,3
+gomez.multilocsplitplot,150,3,2992.833333,3234,3

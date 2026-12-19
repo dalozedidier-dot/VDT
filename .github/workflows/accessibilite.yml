@@ -1,0 +1,36 @@
+name: VDT · Réseaux temporels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '11_Accessibilite/*.py'
+      - '11_Accessibilite/*.csv'
+      - 'requirements.txt'
+      - '.github/workflows/accessibilite.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  accessibilite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pandas
+      - run: python 11_Accessibilite/contacts.py "$RUNNER_TEMP/work.zip" --check
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-accessibilite
+          if-no-files-found: error
+          path: 11_Accessibilite/fenetres.csv

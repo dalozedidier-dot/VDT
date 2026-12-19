@@ -34,6 +34,10 @@ Le [test de l’accélération cosmique](09_Cosmologie/acceleration/README.md) c
 
 Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le [croisement de Pantheon+ avec DESIVAST](09_Cosmologie/Supernovae.md) identifie 50 trajets à travers les vides intérieurs. Sur les 45 objets du même relevé, la longueur du plus grand segment ne procure aucun gain prédictif stable. Le rôle de l’histoire des vides reste à tester.
 
+## Données de terrain et limites des comparaisons
+
+Le [registre des données](04_Real_Data/Registre.md) relie les hypothèses aux observations disponibles. Les résultats incluent les échecs de transfert, les recouvrements entre catalogues et les limites des tests indirects.
+
 ## Exécuter une analyse sur GitHub
 
 Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce calcul. Les liens ci-dessous donnent accès aux dernières exécutions et aux fichiers produits.
@@ -46,6 +50,10 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 | [Pantheon+ et DESIVAST](https://github.com/dalozedidier-dot/VDT/actions/workflows/supernovae.yml) | Téléchargement des catalogues, calcul et contrôle des trajets | vdt-supernovae |
 | [Écologie de Portal](https://github.com/dalozedidier-dot/VDT/actions/workflows/ecologie-portal.yml) | Six espèces et parcelles réservées | vdt-portal |
 | [Accélération cosmique](https://github.com/dalozedidier-dot/VDT/actions/workflows/acceleration.yml) | Contraste régional et expansion | vdt-acceleration |
+| [Distances externes](https://github.com/dalozedidier-dot/VDT/actions/workflows/distances.yml) | DES-Dovekie et chronomètres | vdt-distances |
+| [Récifs](https://github.com/dalozedidier-dot/VDT/actions/workflows/recifs.yml) | Reprise après perte de couverture | vdt-recifs |
+| [Agronomie](https://github.com/dalozedidier-dot/VDT/actions/workflows/agronomie.yml) | Classements sur des sites réservés | vdt-agronomie |
+| [Accessibilité](https://github.com/dalozedidier-dot/VDT/actions/workflows/accessibilite.yml) | Ordre des contacts observés | vdt-accessibilite |
 | [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
 
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).

@@ -59,3 +59,19 @@ cd 09_Cosmologie/acceleration
 python -m unittest test_acceleration -v
 python acceleration.py ../../cache/pantheon --check
 ~~~
+
+## Nouvelles observations de distances et chronomètres
+
+Les [distances DES-Dovekie](https://github.com/des-science/DES-SN5YR/tree/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT) et leur matrice de précision STAT+SYS sont vérifiées par empreinte. Les observations sont lues dans l’ordre du diagramme de Hubble. Le code reconstitue la matrice symétrique à partir du triangle supérieur, inverse cette matrice avant toute sélection et vérifie le calcul sur l’ensemble complet. Il ajuste seulement une constante de magnitude pour chaque forme fixée et chaque sous-échantillon.
+
+| Échantillon | N | Vitesse constante | ΛCDM, Ωₘ = 0,325 | Contraste en a² |
+|---|---:|---:|---:|---:|
+| Catalogue complet | 1 820 | 1 759,79 | 1 631,54 | 1 635,92 |
+| Relevé DES seul | 1 623 | 1 484,09 | 1 417,61 | 1 424,55 |
+| DES sans CID commun avec Pantheon+ | 1 475 | 1 332,72 | 1 285,98 | 1 290,23 |
+
+Les colonnes donnent les χ². Le retrait des 339 identifiants communs sur le catalogue complet, dont 148 dans DES, ne garantit pas l’indépendance des étalonnages ni l’absence d’alias. Les sous-échantillons se recouvrent. Même si la courbe en a² reste proche du témoin, elle conserve le défaut de dynamique locale décrit plus haut.
+
+La [compilation de 32 chronomètres](https://github.com/zhangskt/cosmic-chronometers-H-z-data/tree/5c057912548b546d17a3b05e2dd765d420f4cb32) apporte des estimations de H(z). La compilation est secondaire. Ses références individuelles restent à contrôler. Une première comparaison ajuste seulement H₀ en utilisant les erreurs diagonales, puis retire les quinze lignes signalées comme corrélées. Le classement change. Cette analyse de sensibilité ne permet pas de départager les modèles et n’entre pas dans le χ² des supernovæ.
+
+Les [résultats externes](externe.csv) se reproduisent depuis la racine avec « python 09_Cosmologie/acceleration/externe.py cache --check ».

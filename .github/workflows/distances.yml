@@ -1,0 +1,39 @@
+name: VDT · DES-Dovekie et chronomètres
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '09_Cosmologie/acceleration/externe.*'
+      - '09_Cosmologie/acceleration/domains.py'
+      - '09_Cosmologie/acceleration/acceleration.py'
+      - '09_Cosmologie/acceleration/dust.py'
+      - '09_Cosmologie/scripts/bao_test.py'
+      - 'requirements.txt'
+      - '.github/workflows/distances.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  distances:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pandas
+      - run: python 09_Cosmologie/acceleration/externe.py cache --check
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-distances
+          if-no-files-found: error
+          path: 09_Cosmologie/acceleration/externe.csv

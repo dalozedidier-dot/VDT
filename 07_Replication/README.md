@@ -15,11 +15,11 @@ Pour les séries externes, ajouter `--series chemin.csv` selon le [format décri
 
 ## Déclenchement des workflows
 
-Les [cinq workflows](../README.md#exécuter-une-analyse-sur-github) se lancent séparément. Sur main, une modification du code commun peut déclencher le socle et les simulations. Les changements des mesures BAO ou des scripts DESI déclenchent le calcul cosmologique hors ligne. Les tests de ces trois workflows s’appliquent également aux demandes de fusion qui touchent leur périmètre.
+Les [six workflows](../README.md#exécuter-une-analyse-sur-github) se lancent séparément. Sur main, une modification du code commun peut déclencher le socle et les simulations. Les changements des mesures BAO ou des scripts DESI déclenchent le calcul cosmologique hors ligne. Les tests de ces trois workflows s’appliquent également aux demandes de fusion qui touchent leur périmètre.
 
-Seul le workflow Pantheon+ et DESIVAST télécharge les six fichiers nécessaires aux trajets. Il se lance sur main quand ses scripts, ses tableaux CSV ou les dépendances du module changent. Pour vérifier une branche avant fusion, sélectionner cette branche dans le lancement manuel. Chaque workflow réagit aussi à une modification de son propre fichier.
+Le workflow de Portal récupère les séries écologiques et contrôle leurs empreintes à chaque modification des scripts, des données de référence ou des dépendances sur main. Le workflow Pantheon+ et DESIVAST télécharge les six fichiers nécessaires aux trajets. Il se lance sur main quand ses scripts, ses tableaux CSV ou les dépendances du module changent. Pour vérifier une branche avant fusion, sélectionner cette branche dans le lancement manuel. Chaque workflow réagit aussi à une modification de son propre fichier.
 
-Le workflow de réplication s’exécute sur demande, à la publication d’une étiquette commençant par v ou lorsque le manuscrit, le PDF, le programme de construction ou le workflow de réplication change sur main ou dans une demande de fusion. Il recalcule les contrôles hors ligne et inclut les tableaux de supernovæ déjà versionnés. Pour vérifier leur origine, consulter le calcul Pantheon+ du même commit ou le lancer séparément. Le dossier execution/workflows contient les cinq définitions.
+Le workflow de réplication s’exécute sur demande, à la publication d’une étiquette commençant par v ou lorsque le manuscrit, le PDF, le programme de construction ou le workflow de réplication change sur main ou dans une demande de fusion. Il recalcule les contrôles hors ligne et inclut les tableaux de supernovæ déjà versionnés. Pour vérifier leur origine, consulter le calcul Pantheon+ du même commit ou le lancer séparément. Le dossier execution/workflows contient les six définitions.
 
 ## Contrôle du téléchargement
 

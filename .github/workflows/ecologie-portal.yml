@@ -1,0 +1,43 @@
+name: VDT · Écologie de Portal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '10_Ecologie/*.py'
+      - '10_Ecologie/*.csv'
+      - '10_Ecologie/sources.sha256'
+      - 'requirements.txt'
+      - '.github/workflows/ecologie-portal.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: weecology/PortalData
+          ref: 18698ae96b0b2d47a88fdb3e0116af0aac75f834
+          path: cache/portal
+          persist-credentials: false
+      - run: python -m pip install -r requirements.txt pandas
+      - run: python 10_Ecologie/portal.py cache/portal --check
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-portal
+          path: 10_Ecologie/portal.csv
+          if-no-files-found: error

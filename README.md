@@ -28,8 +28,16 @@ Après les comparaisons spatiales de Gaia, Euclid et DESI, les [observations de 
 
 Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le [croisement de Pantheon+ avec DESIVAST](09_Cosmologie/Supernovae.md) identifie 50 trajets à travers les vides intérieurs. Sur les 45 objets du même relevé, la longueur du plus grand segment ne procure aucun gain prédictif stable. Le rôle de l’histoire des vides reste à tester.
 
-## Deux archives GitHub Actions
+## Exécuter une analyse sur GitHub
 
-Télécharger **vdt-complet** pour consulter le manuscrit, les protocoles, le code, les résultats des cinq observatoires et le registre des 270 fiches. Le dossier [06_Results](06_Results/) contient les résultats de référence. Dans l’archive, execution contient le journal des tests, les sorties recalculées, la synthèse du registre et la provenance. [Vérifier une archive](07_Replication/README.md).
+Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce calcul. Les liens ci-dessous donnent accès aux dernières exécutions et aux fichiers produits.
 
-Le fichier **vdt-offline** conserve les deux sorties JSON des calculs hors ligne.
+| Workflow | Objet | Sortie |
+|---|---|---|
+| [Tests du socle](https://github.com/dalozedidier-dot/VDT/actions/workflows/tests.yml) | Modèles, données de référence et tests unitaires | Journal de tests |
+| [Simulations et hypothèses H1 à H7](https://github.com/dalozedidier-dot/VDT/actions/workflows/hypotheses.yml) | Comparaison des calculs hors ligne aux références | vdt-offline |
+| [DESI DR2 et historicité](https://github.com/dalozedidier-dot/VDT/actions/workflows/cosmologie-desi.yml) | Distances, covariance et témoins synthétiques | vdt-desi |
+| [Pantheon+ et DESIVAST](https://github.com/dalozedidier-dot/VDT/actions/workflows/supernovae.yml) | Téléchargement des catalogues, calcul et contrôle des trajets | vdt-supernovae |
+| [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
+
+Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).

@@ -1,0 +1,56 @@
+name: VDT · DESI DR2 et historicité
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'requirements.txt'
+      - '09_Cosmologie/bao/**'
+      - '09_Cosmologie/*.json'
+      - '09_Cosmologie/scripts/bao_test.py'
+      - '09_Cosmologie/scripts/test_cosmo.py'
+      - '09_Cosmologie/scripts/history_check.py'
+      - '09_Cosmologie/scripts/geometric_consistency_desi_dr2.py'
+      - '.github/workflows/cosmologie-desi.yml'
+  pull_request:
+    paths:
+      - 'requirements.txt'
+      - '09_Cosmologie/bao/**'
+      - '09_Cosmologie/*.json'
+      - '09_Cosmologie/scripts/bao_test.py'
+      - '09_Cosmologie/scripts/test_cosmo.py'
+      - '09_Cosmologie/scripts/history_check.py'
+      - '09_Cosmologie/scripts/geometric_consistency_desi_dr2.py'
+      - '.github/workflows/cosmologie-desi.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  desi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python 09_Cosmologie/scripts/geometric_consistency_desi_dr2.py
+      - run: python -m unittest discover -s 09_Cosmologie/scripts -p test_cosmo.py -v
+      - run: |
+          python 09_Cosmologie/scripts/bao_test.py > controle.json
+          python 09_Cosmologie/scripts/history_check.py > histoire.json
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-desi
+          if-no-files-found: error
+          path: |
+            controle.json
+            histoire.json

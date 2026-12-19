@@ -1,0 +1,42 @@
+name: VDT · Pantheon+ et DESIVAST
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '09_Cosmologie/scripts/sightlines.py'
+      - '09_Cosmologie/scripts/audit_rays.py'
+      - '09_Cosmologie/*.csv'
+      - '09_Cosmologie/requirements.txt'
+      - '.github/workflows/supernovae.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  supernovae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r 09_Cosmologie/requirements.txt
+      - name: Recalculer les intersections et les modèles sur les catalogues publics
+        working-directory: 09_Cosmologie
+        run: |
+          python scripts/sightlines.py "$RUNNER_TEMP/catalogues" --out "$RUNNER_TEMP/calcul"
+          python scripts/audit_rays.py "$RUNNER_TEMP/catalogues" "$RUNNER_TEMP/calcul"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-supernovae
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/calcul/*.csv

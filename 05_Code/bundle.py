@@ -45,6 +45,19 @@ def verify(folder):
     print(len(manifest), 'files verified')
 
 
+def compare_offline(ref, fresh):
+    def read(path):
+        return json.loads(path.read_text('utf8'))
+    baseline = read(ref/'run.json')
+    sky = baseline.pop('sky')
+    compare(baseline,read(fresh/'offline.json'))
+    h = read(fresh/'hypotheses.json')
+    compare(read(ref/'hypotheses.json'),h)
+    for scenario in ('signal','null'):
+        check(set(h[scenario]) == {f'H{i}' for i in range(1,8)},scenario)
+    return sky
+
+
 def build():
     from catalogue import summary
     dst = ROOT/'bundle'
@@ -57,7 +70,7 @@ def build():
         target = dst/name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT/name, target)
-    shutil.copyfile(ROOT/'.github/workflows/tests.yml',fresh/'workflow.yml')
+    shutil.copytree(ROOT/'.github/workflows', fresh/'workflows')
     for name in ('offline.json','hypotheses.json','tests.log'):
         shutil.copyfile(ROOT/name,fresh/name)
     log = (fresh/'tests.log').read_text('utf8')
@@ -67,13 +80,7 @@ def build():
         return json.loads(path.read_text('utf8'))
     def save(name, value):
         (fresh/name).write_text(json.dumps(value,indent=2,allow_nan=False)+'\n','utf8')
-    baseline = read(ref/'run.json')
-    sky = baseline.pop('sky')
-    compare(baseline,read(fresh/'offline.json'))
-    h = read(fresh/'hypotheses.json')
-    compare(read(ref/'hypotheses.json'),h)
-    for scenario in ('signal','null'):
-        check(set(h[scenario]) == {f'H{i}' for i in range(1,8)},scenario)
+    sky = compare_offline(ref, fresh)
     check(set(sky)=={'gaia','gaia3','eu','desi'},'Sky')
     for row in sky.values():
         check(0 < row['n'] <= row['rows'],'Object count')
@@ -103,7 +110,10 @@ def build():
 if __name__=='__main__':
     if sys.argv[1:]==['build']:
         build()
+    elif sys.argv[1:]==['compare']:
+        compare_offline(ROOT/'06_Results', ROOT)
+        print('Offline results match the reference files')
     elif len(sys.argv)==3 and sys.argv[1]=='verify':
         verify(Path(sys.argv[2]))
     else:
-        raise SystemExit('bundle.py build | verify DIRECTORY')
+        raise SystemExit('bundle.py build | compare | verify DIRECTORY')

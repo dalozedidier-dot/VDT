@@ -1,62 +1,36 @@
-name: VDT
-on: [push, pull_request, workflow_dispatch]
+name: VDT · Tests du socle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'requirements.txt'
+      - '03_Synthetic/*.csv'
+      - '04_Real_Data/*.json'
+      - '05_Code/*.py'
+      - '!05_Code/bundle.py'
+      - '06_Results/catalogue.csv'
+      - '06_Results/observations.json'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - 'requirements.txt'
+      - '03_Synthetic/*.csv'
+      - '04_Real_Data/*.json'
+      - '05_Code/*.py'
+      - '!05_Code/bundle.py'
+      - '06_Results/catalogue.csv'
+      - '06_Results/observations.json'
+      - '.github/workflows/tests.yml'
 permissions:
   contents: read
-  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 jobs:
   checks:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v7.1.0
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s 05_Code -v 2>&1 | tee tests.log
-        shell: bash
-      - run: python -m unittest discover -s 09_Cosmologie/scripts -v 2>&1 | tee -a tests.log
-        shell: bash
-      - run: python 05_Code/run.py --out offline.json
-      - run: python 05_Code/hypotheses.py > hypotheses.json
-      - name: Publier les calculs hors ligne
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: vdt-offline
-          if-no-files-found: error
-          path: |
-            offline.json
-            hypotheses.json
-      - run: python 05_Code/bundle.py build
-      - name: Publier le dossier scientifique
-        id: complete
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: vdt-complet
-          include-hidden-files: true
-          path: bundle/
-          if-no-files-found: error
-      - name: Contrôler le ZIP publié et les empreintes des fichiers
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ steps.complete.outputs.artifact-id }}
-          DIGEST: ${{ steps.complete.outputs.artifact-digest }}
-        run: |
-          test -n "$ARTIFACT_ID"
-          test -n "$DIGEST"
-          curl --silent --show-error --fail --location --retry 5 --retry-all-errors --max-time 60 \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
-            -o complete.zip
-          echo "${DIGEST#sha256:}  complete.zip" | sha256sum --check
-          python -m zipfile -e complete.zip received
-          cmp bundle/SHA256SUMS.json received/SHA256SUMS.json
-          python 05_Code/bundle.py verify received
-  supernovae:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -67,9 +41,5 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt pandas astropy
-      - name: Recalculer les intersections et les modèles sur les catalogues publics
-        working-directory: 09_Cosmologie
-        run: |
-          python scripts/sightlines.py "$RUNNER_TEMP/catalogues" --out "$RUNNER_TEMP/calcul"
-          python scripts/audit_rays.py "$RUNNER_TEMP/catalogues" "$RUNNER_TEMP/calcul"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s 05_Code -v

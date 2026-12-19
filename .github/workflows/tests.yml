@@ -34,6 +34,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: vdt-complet
+          include-hidden-files: true
           path: bundle/
           if-no-files-found: error
       - name: Contrôler le ZIP publié et les empreintes des fichiers

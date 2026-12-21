@@ -26,18 +26,38 @@ Le changement d'horloge s=p1 conduit au générateur L_s=exp(-u)L_t : dérive mu
 
 ## Résultats exploratoires et réplication
 
-Les scripts et tableaux sont rangés en trois séries :
+Les scripts et tableaux sont rangés en cinq séries :
 - [Métastabilité et taux à temps fixe](controles/README.md)
 - [Discriminant à progression fixée](orbital/README.md)
 - [Audit du classement et intégration en horloge interne](audit/README.md)
+- [Détection aveugle et agrégation causale](detection/README.md)
+- [Reconstruction, filtrage et prédiction](filtrage/README.md)
 
-Python 3, NumPy et pandas. Installer les dépendances avec `python -m pip install -r 11_Temporalisation/requirements.txt` depuis la racine du dépôt, puis exécuter les scripts indiqués dans chaque série. Les fichiers CSV sont des résultats simulés et les intervalles bootstrap ne couvrent que l'incertitude d'échantillonnage.
+Python 3, NumPy, pandas, SciPy et scikit-learn. Installer les dépendances avec `python -m pip install -r 11_Temporalisation/requirements.txt` depuis la racine du dépôt, puis exécuter les scripts indiqués dans chaque série, depuis son dossier. Le [workflow manuel](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) régénère les tables. Les fichiers CSV sont des résultats simulés et les intervalles bootstrap ne couvrent que l'incertitude d'échantillonnage.
 
 À J=0,6, D=0,20, epsilon=0,20, l'audit rapporte une moyenne de 14,571 contre 0,162 après classement au début de la mesure. Sans franchissement discret de la séparatrice : 15,285 contre 0,127. Par préparation initiale : 9,368 contre 5,309. Le conditionnement sur la survie n'est pas une comparaison à durée physique identique. Un franchissement discret ne prouve pas une transition engagée et peut manquer des recroisements.
 
+## Reconnaître, reconstruire, détecter, prédire
+
+Ces quatre problèmes sont distincts. La notation TO-H4a désigne l'identification d'une organisation ; TO-H4b désigne la détection de sa transformation. Une bonne classification ne démontre ni une détection précise des transitions ni un gain prédictif.
+
+**Reconstruction idéale.** Posons a=ln(dp2/dp1)=v-u, b=ln(dp3/dp1)=-2u-v. Alors u=-(a+b)/3, v=(2a-b)/3. La matrice a un déterminant de 3 ; l'application de sortie sur les deux ratios positifs est inversible. Deux observables ne donnent qu'une combinaison instantanée, mais cela ne prouve pas une non-identifiabilité dynamique. Dans le modèle diffusif idéal, d[b]_s/ds=10D exp(-u), avec s=p1, ce qui donne théoriquement une seconde information lorsque D>0 est connu et la variation quadratique résolue. Ce dernier argument est analytique, non validé par les simulations de mesure.
+
+| Axe | Résultat et statut |
+|---|---|
+| TO-H4a : classification aveugle | 89,95 % d'exactitude équilibrée pour D=0,20 sans bruit de lecture ; deux classes imposées, même mécanisme à l'apprentissage et au test. |
+| TO-H4b : transitions | 44 événements retrouvés sur 100, 433 alertes, précision 10,16 %, rappel 44 % avec tolérance de deux fenêtres. Résultat insuffisant. |
+| Reconstruction | Filtre à trois observables, D=0,20, sigma=0,05 : RMSE u=0,213, v=0,260 ; inversion naïve 2,101 et 3,159. Le filtre connaît les équations et p1 est exact. |
+| Prédiction | Même configuration : RMSE p2 0,0172 contre 0,0588 (persistance), p3 0,2262 contre 0,2388. À sigma=0,01, le filtre ne surpasse pas systématiquement la persistance. |
+| Transitions filtrées | Seulement sept transitions engagées de référence à D=0,20 ; comparaison des performances non concluante. |
+
+La détection utilise 512 trajectoires d'apprentissage et 7168 trajectoires de test (4096 + 3072), avec lectures répétées à différents niveaux de bruit. Le filtrage utilise 320 trajectoires physiques simulées (160 par intensité D), réutilisées pour les comparaisons de capteurs et de bruit ; 192 particules par trajectoire et 60 fenêtres.
+
+Les résultats sont conditionnels au modèle construit. L'estimation du nombre de classes, la robustesse à un mécanisme concurrent, un modèle transitoire causal, les témoins prédictifs autorégressifs et la convergence forte en temps interne restent à tester. Les simulations de filtrage sont en temps interne s (bruit multiplicatif), Euler–Maruyama, et non en temps physique additif ; le schéma de Milstein multidimensionnel complet n'est pas implémenté. Le protocole discret et bruité dépend de la cadence de lecture même si l'invariant idéal ne dépend pas de l'horloge.
+
 ## Limites et prochaines étapes
 
-- Tester la convergence numérique et le bruit direct de mesure ; distinguer la persistance de la capacité individuelle de discrimination.
+- Compléter la convergence numérique, le bruit sur p1 pour le filtre, et la validation croisée sur des mécanismes distincts ; distinguer persistance, reconstruction, détection et prédiction.
 - Contrôler les préparations et les effets de projection ; ne pas assimiler une différence de lois conditionnelles à un changement de générateur fondamental.
 - Positionner le protocole par rapport aux réseaux adaptatifs (Gross et Blasius, 2008 ; Berner et al., 2023) et aux processus quantiques multi-temps (Pollock et al., 2018).
 - Physique quantique : étudier une contrainte réellement endogène, en distinguant le self-trapping et la rétroaction déjà connus. Le travail de Barontini sur les atomes froids est un point de comparaison, pas une validation de TO-H4.

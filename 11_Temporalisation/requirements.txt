@@ -1,2 +1,1 @@
-numpy
-pandas
+-r detection/requirements.txt

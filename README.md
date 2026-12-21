@@ -58,6 +58,7 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 | [Récifs](https://github.com/dalozedidier-dot/VDT/actions/workflows/recifs.yml) | Reprise après perte de couverture | vdt-recifs |
 | [Agronomie](https://github.com/dalozedidier-dot/VDT/actions/workflows/agronomie.yml) | Classements sur des sites réservés | vdt-agronomie |
 | [Accessibilité](https://github.com/dalozedidier-dot/VDT/actions/workflows/accessibilite.yml) | Ordre des contacts observés | vdt-accessibilite |
+| [Temporalisation organisationnelle](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) | Simulations TO-H4, audit et horloge interne | vdt-temporalisation |
 | [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
 
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).

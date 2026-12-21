@@ -34,6 +34,10 @@ Le [test de l’accélération cosmique](09_Cosmologie/acceleration/README.md) c
 
 Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l’histoire des vides apporte à la prévision de l’expansion régionale, une fois prises en compte les propriétés présentes. Ses hypothèses H1 à H3 ont leur propre numérotation. Les [tests de cohérence géométrique](09_Cosmologie/Tests.md) utilisent la covariance complète des distances anisotropes de DESI DR2 sur cinq intervalles. Le [croisement de Pantheon+ avec DESIVAST](09_Cosmologie/Supernovae.md) identifie 50 trajets à travers les vides intérieurs. Sur les 45 objets du même relevé, la longueur du plus grand segment ne procure aucun gain prédictif stable. Le rôle de l’histoire des vides reste à tester.
 
+## Extension : temporalisation organisationnelle
+
+Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine si des reconfigurations internes persistantes modifient les relations de progression entre observables indépendamment d'une horloge commune. Les quatre scripts Python et cinq tables de résultats simulent la métastabilité, le discriminant orbital TO-H4, l'audit des classements et l'intégration directe en temps relationnel. Cette extension exploratoire a sa propre numérotation et ne constitue pas une validation physique ou cosmologique.
+
 ## Données de terrain et limites des comparaisons
 
 Le [registre des données](04_Real_Data/Registre.md) relie les hypothèses aux observations disponibles. Les résultats incluent les échecs de transfert, les recouvrements entre catalogues et les limites des tests indirects.

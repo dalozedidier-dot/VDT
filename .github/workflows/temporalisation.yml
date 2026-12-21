@@ -6,7 +6,7 @@ permissions:
 jobs:
   temporalisation:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -22,6 +22,11 @@ jobs:
       - run: python 11_Temporalisation/orbital/test_orbital.py
       - run: python 11_Temporalisation/audit/audit.py
       - run: python 11_Temporalisation/audit/horloge_interne.py
+      - run: python 11_Temporalisation/detection/detecteur.py
+      - run: python 11_Temporalisation/detection/detecteur_lisse.py
+      - run: python 11_Temporalisation/filtrage/test_filtre.py
+      - run: python inversion.py
+        working-directory: 11_Temporalisation/filtrage
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: vdt-temporalisation
@@ -30,3 +35,5 @@ jobs:
             11_Temporalisation/controles/*.csv
             11_Temporalisation/orbital/*.csv
             11_Temporalisation/audit/*.csv
+            11_Temporalisation/detection/*.csv
+            11_Temporalisation/filtrage/*.csv

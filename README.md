@@ -36,7 +36,7 @@ Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l
 
 ## Extension : temporalisation organisationnelle
 
-Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine si des reconfigurations internes persistantes modifient les relations de progression entre observables indépendamment d'une horloge commune. Les quatre scripts Python et cinq tables de résultats simulent la métastabilité, le discriminant orbital TO-H4, l'audit des classements et l'intégration directe en temps relationnel. Cette extension exploratoire a sa propre numérotation et ne constitue pas une validation physique ou cosmologique.
+Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine si des reconfigurations internes persistantes modifient les relations de progression entre observables indépendamment d'une horloge commune. Les huit scripts Python et onze tables de résultats couvrent la métastabilité, le discriminant orbital TO-H4, l'audit des classements, l'intégration en temps relationnel, la détection aveugle, la reconstruction par filtrage et la prédiction. La classification des états est encourageante dans le modèle ; la détection des transitions reste insuffisante et les gains prédictifs sont contrastés. Cette extension exploratoire a sa propre numérotation et ne constitue pas une validation physique ou cosmologique.
 
 ## Données de terrain et limites des comparaisons
 
@@ -58,7 +58,7 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 | [Récifs](https://github.com/dalozedidier-dot/VDT/actions/workflows/recifs.yml) | Reprise après perte de couverture | vdt-recifs |
 | [Agronomie](https://github.com/dalozedidier-dot/VDT/actions/workflows/agronomie.yml) | Classements sur des sites réservés | vdt-agronomie |
 | [Accessibilité](https://github.com/dalozedidier-dot/VDT/actions/workflows/accessibilite.yml) | Ordre des contacts observés | vdt-accessibilite |
-| [Temporalisation organisationnelle](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) | Simulations TO-H4, audit et horloge interne | vdt-temporalisation |
+| [Temporalisation organisationnelle](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) | Simulations TO-H4, audit, détection et filtrage | vdt-temporalisation |
 | [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
 
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).

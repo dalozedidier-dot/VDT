@@ -1,6 +1,6 @@
 # Temporalisation — diagnostic de D, reconfiguration endogène et pilote TO-H6
 
-22 décembre 2026. Résultats exclusivement synthétiques. Le protocole est défini dans protocole.md ; les tests n'ont pas fait l'objet d'un préenregistrement externe. Les conclusions historiques sont précisées, pas effacées.
+22 décembre 2026. Résultats exclusivement synthétiques. Le protocole est défini dans protocole.md ; les tests n'ont pas fait l'objet d'un préenregistrement externe. Les conclusions historiques sont précisées, pas effacées. Les NPZ et les journaux originaux restent dans l'archive de conversation ; les scripts et tableaux CSV historiques sont déposés ici. Voir [le workflow TO-H6](https://github.com/dalozedidier-dot/VDT/actions/workflows/toh6.yml).
 
 ## Reproduction
 Depuis ce dossier, Python 3, NumPy, pandas, SciPy, scikit-learn. Par exemple :

@@ -75,6 +75,12 @@ D est déjà biaisé dans le régime nominal à fenêtre courte (0,1362 pour 0,0
 
 Le [test de reconfiguration médiée par l'activité](TOH6/endogene/README.md) compare des préparations externes de x, puis restaure les mêmes observables sans toucher directement aux contraintes. Pour D=0,03, alpha=5 ou 20, les 512 trajectoires activite_12 sont en B aux quatre temps de suivi, les témoins en A. Pour alpha=0, les contraintes coïncident entre branches à bruit commun. La persistance est bornée à l'horizon et aux instants observés. Les attracteurs préexistent : il ne s'agit pas de création d'une loi ni d'autonomie complète.
 
+## Signature temporelle endogène et TO-H6 indirect
+
+Le [contrôle de signature post-restauration](TOH6/signature/README.md) complète le test endogène : après vingt unités de suivi et seconde restauration commune, I_epsilon mesuré par premier passage de p1 diffère (19,5381 contre 0,05555 pour alpha=5, D=0,03, epsilon=0,20, départ A), facteur ~352 ; alpha=0 supprime exactement le contraste apparié. Le seuil probabiliste p=0,5 est proche de alpha=1,78 dans ce protocole ; les cycles A→B→A sont possibles par préparation inverse. Les attracteurs préexistent, le rythme commun ne change pas les rapports de progression. Ce résultat est une preuve de possibilité dans le modèle, pas une nouvelle loi ni une autonomie démontrée.
+
+Les contrôles TO-H6 de forme montrent une robustesse partielle. Le pilote indirect, avec reconstruction commune depuis les seules observations bruitées et actions connues, donne un gain de +36,83 % à sigma=0,01 mais un désavantage de -22,18 % à sigma=0,05 (horizon physique t=0,50, apprentissage interventionnel). D choisi=0,01 au lieu de 0,05 vrai ; calibration et assimilation séquentielle après action restent ouvertes. Voir le [bilan TO-H6](TOH6/README.md) et le [workflow](https://github.com/dalozedidier-dot/VDT/actions/workflows/toh6.yml).
+
 ## Limites et prochaines étapes
 
 - Compléter la convergence numérique, le bruit sur p1 pour le filtre, et la validation croisée sur des mécanismes distincts ; distinguer persistance, reconstruction, détection et prédiction.

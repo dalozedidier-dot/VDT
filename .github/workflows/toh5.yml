@@ -64,5 +64,9 @@ jobs:
           name: vdt-toh5-replication
           if-no-files-found: error
           path: |
-            11_Temporalisation/TOH5/**/*.csv
-            11_Temporalisation/TOH5/**/*.npz
+            11_Temporalisation/TOH5/robustesse/*.csv
+            11_Temporalisation/TOH5/pilote/*.csv
+            11_Temporalisation/TOH5/controles/*.csv
+            11_Temporalisation/TOH5/controles/*.npz
+            11_Temporalisation/TOH5/latent/*.csv
+            11_Temporalisation/TOH5/latent/*.npz

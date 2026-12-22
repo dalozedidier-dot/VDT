@@ -11,3 +11,6 @@ Sur les 112 épisodes disposant des deux suivis, dans 50 récifs, la tendance an
 Ces essais exploratoires se rapprochent de H1, H3 et H7. La baisse observée ne précise ni la cause du choc ni le délai exact de reprise. Le régime est approché par une tendance. Les tests réservent des récifs, sans réserver une catégorie de perturbation. Les données manquantes peuvent sélectionner les épisodes retenus.
 
 Depuis la racine, avec pandas et scikit-learn, lancer « python 13_Recifs/recifs.py --check ».
+
+## Suivi complet
+Le [contrôle à cohorte constante](Cohorte.md) compare les mêmes épisodes à un, deux et trois ans. Vérification depuis la racine avec `python 13_Recifs/cohorte.py --check`. Les [180 résultats](cohorte.csv) couvrent trois seuils, trois horizons et vingt répartitions par récif.

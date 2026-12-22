@@ -42,6 +42,14 @@ Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md
 
 Le [registre des données](04_Real_Data/Registre.md) relie les hypothèses aux observations disponibles. Les résultats incluent les échecs de transfert, les recouvrements entre catalogues et les limites des tests indirects.
 
+## Histoire, reprise et progression relative
+
+Sur les [récifs à suivi complet](13_Recifs/Cohorte.md), après une perte d’au moins 30 %, l’ajout de la couverture antérieure améliore la prévision dans 20 répartitions sur 20 à un an, 19 à deux ans et 18 à trois ans. Ces répartitions réutilisent 92 épisodes sur 44 récifs. Les autres seuils donnent des résultats moins réguliers.
+
+Sur les [batteries NASA Ames](14_Batteries/README.md), les 636 décharges de quatre cellules permettent de comparer la durée relative de plusieurs phases et l’échauffement à tension fixée. Les 508 courbes hors sélection initiale reproduisent le sens de la variation entre 3,80 et 3,30 V. Le franchissement d’une même tension ne garantit pas la restauration de l’état interne.
+
+[Audit des sections et pistes de réplication](07_Replication/Audit_sections.md)
+
 ## Exécuter une analyse sur GitHub
 
 Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce calcul. Les liens ci-dessous donnent accès aux dernières exécutions et aux fichiers produits.

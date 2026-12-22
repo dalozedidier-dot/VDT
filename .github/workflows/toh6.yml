@@ -53,6 +53,48 @@ jobs:
           assert len(pd.read_csv('toh6_reponses.csv')) == 18
           assert len(pd.read_csv('toh6_parametres.csv')) == 4
           PY
+      - name: Signature orbitale, seuil et réversibilité
+        working-directory: 11_Temporalisation/TOH6/signature
+        run: |
+          for tag in -1 1 0 0.1 fine cycle; do python signature.py "$tag"; done
+      - name: Transfert interventionnel sous mauvaise spécification
+        working-directory: 11_Temporalisation/TOH6/signature
+        run: |
+          python toh6_reference.py
+          cp toh6_reponses.npz reference_reponses.npz
+          python toh6_formes.py
+      - name: Apprentissage interventionnel indirect
+        working-directory: 11_Temporalisation/TOH6/signature
+        run: |
+          python toh6_indirect.py .01
+          python toh6_indirect.py .05
+          python synthese_indirect.py
+          python diagnostic_indirect.py
+      - name: Contrôler les nouvelles sorties
+        working-directory: 11_Temporalisation/TOH6/signature
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          import numpy as np
+          for tag, n in [('-1',156),('1',156),('0',144),('0.1',144),('fine',72)]:
+              a = pd.read_csv(f'seuil_{tag}.csv')
+              assert len(a) == n
+              assert (a.loc[a.alpha == 0,'paired_abs_z_sham'] == 0).all()
+          for tag,n in [('-1',108),('1',108),('fine',36)]:
+              a = pd.read_csv(f'signature_{tag}.csv')
+              assert len(a) == n and (a.n_hit == 512).all()
+              assert np.isfinite(a.I_mean).all()
+              assert a.clock_max_abs_error.max() < 1e-10
+              a = pd.read_csv(f'contrastes_{tag}.csv')
+              assert np.allclose(a.loc[a.alpha == 0,'geometric_ratio'],1)
+          assert len(pd.read_csv('cycle.csv')) == 15
+          assert len(pd.read_csv('toh6_formes.csv')) == 30
+          for s in ['0.01','0.05']:
+              assert len(pd.read_csv(f'indirect_reponses_{s}.csv')) == 12
+              assert len(pd.read_csv(f'indirect_validation_{s}.csv')) == 12
+          assert len(pd.read_csv('indirect_comparaisons.csv')) == 12
+          assert len(pd.read_csv('indirect_diagnostic.csv')) == 36
+          PY
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: vdt-toh6-replication

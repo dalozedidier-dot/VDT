@@ -1,5 +1,9 @@
 # VDT · Viabilité dynamique et transformabilité
 
+[Manuscrit de travail 0.9](08_Manuscript/VDT_v0.9.md) · [Protocoles et contrôles](07_Replication/V09.md)
+
+## Socle et versions antérieures
+
 *Historicité, continuité et renouvellement des possibilités du vivant*
 
 Didier Daloze · Programme de recherche · Version de travail du 14 décembre 2026

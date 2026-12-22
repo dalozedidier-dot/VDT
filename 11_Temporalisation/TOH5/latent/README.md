@@ -4,13 +4,12 @@ Contrôle synthétique du régime D=0,05, sigma=0,05. Le protocole local a été
 
 ## Reproduction
 
-Python 3 ; numpy, pandas, scipy, scikit-learn. Les fichiers base.py, pilote.py et controles.py sont les dépendances du calcul précédent. Les données originales du test sont dans reference/lot_*.npz ; les prédictions historiques servent pour la première graine du filtre physique. Les lots produits dans cette archive contiennent observations et prédictions des deux filtres pour chaque graine. Les calculs peuvent être repris par lots en cas d'interruption. Depuis ce dossier :
+Python 3 ; numpy, pandas, scipy, scikit-learn. Les fichiers base.py, pilote.py et controles.py sont les dépendances du calcul précédent. Les données originales de l'archive de conversation sont dans reference/lot_*.npz. Le dépôt GitHub conserve les scripts et les CSV, pas les NPZ originaux : exécuter d'abord confirmation_lots.py dans ../controles pour régénérer les huit lots. Les prédictions de ces lots servent pour la première graine du filtre physique. Les lots produits dans l'archive originale ou lors d'une nouvelle exécution contiennent observations et prédictions des deux filtres pour chaque graine. Les calculs peuvent être repris par lots en cas d'interruption. Depuis ce dossier :
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export TOH5_REFERENCE="$PWD/reference"
-python latent.py summary
-# pour recalculer au lieu de lire les lots archivés, sauvegarder puis retirer test_*.npz et stress_*.npz
+export TOH5_REFERENCE="$(realpath ../controles)"
+ # Pour un nouveau calcul local, partir de lots régénérés dans ../controles.
 python latent.py test 0 1
 python latent.py test 2 3
 python latent.py test 4 5

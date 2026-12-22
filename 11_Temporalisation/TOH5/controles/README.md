@@ -15,7 +15,7 @@ python confirmation_lots.py assemble
 python controles.py alpha
 ```
 
-Les lots NPZ inclus contiennent les observations et prévisions effectivement calculées et les durées ; l'assemblage peut être relancé sans nouvelle simulation. `pilote.py` et `base.py` sont copiés du pilote précédent. `protocole.md` est le plan rédigé avant calcul (pas un préenregistrement indépendant). `pilote_comparaisons.csv` est la référence historique archivée. Le lancement initial de la confirmation en une seule fois a été interrompu par la limite d'exécution de l'environnement ; tous les huit lots ont ensuite été recalculés séparément avec les graines prévues, puis assemblés sans exclusion. Le fichier `confirmation.csv` correspond à cet assemblage complet.
+Les lots NPZ de l'archive originale (non déposés sur GitHub) contiennent les observations et prévisions effectivement calculées et les durées ; l'assemblage peut être relancé sans nouvelle simulation si les huit lots sont disponibles. Sur un clone GitHub, les régénérer d'abord avec confirmation_lots.py. `pilote.py` et `base.py` sont copiés du pilote précédent. `protocole.md` est le plan rédigé avant calcul (pas un préenregistrement indépendant). `pilote_comparaisons.csv` est la référence historique archivée. Le lancement initial de la confirmation en une seule fois a été interrompu par la limite d'exécution de l'environnement ; tous les huit lots ont ensuite été recalculés séparément avec les graines prévues, puis assemblés sans exclusion. Le fichier `confirmation.csv` correspond à cet assemblage complet.
 
 ## Résultats et interprétation
 

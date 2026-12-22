@@ -36,7 +36,7 @@ Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l
 
 ## Extension : temporalisation organisationnelle
 
-Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine si des reconfigurations internes persistantes modifient les relations de progression entre observables indépendamment d'une horloge commune. Les huit scripts Python et onze tables de résultats couvrent la métastabilité, le discriminant orbital TO-H4, l'audit des classements, l'intégration en temps relationnel, la détection aveugle, la reconstruction par filtrage et la prédiction. La classification des états est encourageante dans le modèle ; la détection des transitions reste insuffisante et les gains prédictifs sont contrastés. Cette extension exploratoire a sa propre numérotation et ne constitue pas une validation physique ou cosmologique.
+Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine les relations de progression indépendantes d'une horloge commune. Les tests TO-H4 distinguent reconnaissance, reconstruction et détection. Le [bilan TO-H5](11_Temporalisation/TOH5/README.md) rapporte un gain prédictif conditionnel face à l'autorégression et à ExtraTrees, mais pas de supériorité pratique face à un modèle latent générique (gain +2,01 %, marge ±5 %). Calibration de D, détection des transitions et validation physique restent ouvertes. Cette extension ne constitue pas une validation cosmologique.
 
 ## Données de terrain et limites des comparaisons
 

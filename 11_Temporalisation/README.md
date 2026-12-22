@@ -65,6 +65,16 @@ Les résultats de prédiction TO-H5 concernent les niveaux futurs bruités à un
 
 L'existence, l'identifiabilité, la reconstructibilité, la calibration, la prédictivité et l'utilité ne s'impliquent pas automatiquement. La portée explicative doit être distinguée de l'efficacité prédictive. Aucune réalisation physique indépendante, aucune prédiction cosmologique quantitative discriminante, aucune supériorité à budget égal n'est établie.
 
+## Prolongement : alignement, TO-H6 et transformation endogène
+
+Les [nouveaux contrôles d'alignement](TOH5/alignement/README.md) montrent que les deux log-taux latents appris sont reliés à u,v par une transformation linéaire inversible. À coût d'inférence rapproché sur 256 nouvelles trajectoires, gain prédictif physique +2,084 % [1,461 ; 2,753], équivalence pratique à ±5 %. Après recalibrage affine du concurrent, le gain reconstructif est de 16,87 % sur u et 22,06 % sur v. Les corrélations canoniques des scores estimés et vrais sont 0,9896 et 0,6120 ; l'alignement des directions côté vérité avec les modes symétrique et antisymétrique (0,9997 et 0,9923 en valeur absolue) ne mesure pas leur reconstruction. La structure physique et la dynamique apprise sont deux représentations organisationnelles, pas une comparaison avec/sans organisation.
+
+Le [module TO-H6](TOH6/README.md) introduit le transfert interventionnel. Le modèle à structure partielle apprend ses paramètres, mais bénéficie d'états complets exacts, comme le concurrent polynomial. La réduction d'erreur interventionnelle est conditionnelle à ce protocole ; elle ne démontre ni causalité physique indépendante ni transfert à partir des seules observables bruitées.
+
+D est déjà biaisé dans le régime nominal à fenêtre courte (0,1362 pour 0,05 vrai). À sigma=0,05 connu et s=3,6, D moyen 0,0710 ; sous-estimer sigma=0,10 à 0,05 donne 0,2137. L'identification continue et calibrée reste ouverte. Ne pas confondre masse postérieure vraie, calibration SBC et identifiabilité structurelle.
+
+Le [test de reconfiguration médiée par l'activité](TOH6/endogene/README.md) compare des préparations externes de x, puis restaure les mêmes observables sans toucher directement aux contraintes. Pour D=0,03, alpha=5 ou 20, les 512 trajectoires activite_12 sont en B aux quatre temps de suivi, les témoins en A. Pour alpha=0, les contraintes coïncident entre branches à bruit commun. La persistance est bornée à l'horizon et aux instants observés. Les attracteurs préexistent : il ne s'agit pas de création d'une loi ni d'autonomie complète.
+
 ## Limites et prochaines étapes
 
 - Compléter la convergence numérique, le bruit sur p1 pour le filtre, et la validation croisée sur des mécanismes distincts ; distinguer persistance, reconstruction, détection et prédiction.

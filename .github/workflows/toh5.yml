@@ -1,0 +1,68 @@
+name: VDT · TO-H5 robustesse et prévision
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  toh5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0
+      - name: Vérifier les sources Python
+        run: python -m compileall -q 11_Temporalisation/TOH5
+      - name: Robustesse et témoins
+        working-directory: 11_Temporalisation/TOH5/robustesse
+        run: |
+          python robustesse.py
+          python complement.py
+          python particules_controle.py
+      - name: Pilote
+        working-directory: 11_Temporalisation/TOH5/pilote
+        run: python pilote.py
+      - name: Contrôles de résolution et de calibration
+        working-directory: 11_Temporalisation/TOH5/controles
+        run: |
+          python controles.py resolution
+          python controles.py sbc
+          python controles.py alpha
+      - name: Régénérer les 512 trajectoires réservées
+        working-directory: 11_Temporalisation/TOH5/controles
+        run: |
+          python confirmation_lots.py 0 1 2 3 4 5 6 7
+          python confirmation_lots.py assemble
+      - name: Comparaison latente multi-graines
+        working-directory: 11_Temporalisation/TOH5/latent
+        run: |
+          export TOH5_REFERENCE="$(realpath ../controles)"
+          python latent.py test 0 1 2 3 4 5 6 7
+          python latent.py stress 0 1
+          python - <<'PY'
+          import numpy as np
+          for prefix, count, seeds in [('test', 8, 5), ('stress', 2, 2)]:
+              for i in range(count):
+                  with np.load(f'{prefix}_{i}.npz') as a:
+                      assert len(a['y']) == 64
+                      assert len(a['g']) == len(a['o']) == seeds
+                      assert np.isfinite(a['g']).all() and np.isfinite(a['o']).all()
+          PY
+          python latent.py summary
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-toh5-replication
+          if-no-files-found: error
+          path: |
+            11_Temporalisation/TOH5/**/*.csv
+            11_Temporalisation/TOH5/**/*.npz

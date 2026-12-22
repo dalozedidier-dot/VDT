@@ -2,7 +2,7 @@
 
 *Reconfiguration endogène des contraintes, transformation des échelles temporelles et inéquivalence sous reparamétrisation du temps.*
 
-Didier Daloze — extension exploratoire de VDT — 21 décembre 2026.
+Didier Daloze — extension exploratoire de VDT — 22 décembre 2026.
 
 Cette extension est distincte du socle VDT et de ses hypothèses H1 à H7. La notation TO-H4 ci-dessous désigne le discriminant orbital du programme de temporalisation, pas H4 du socle.
 
@@ -26,14 +26,16 @@ Le changement d'horloge s=p1 conduit au générateur L_s=exp(-u)L_t : dérive mu
 
 ## Résultats exploratoires et réplication
 
-Les scripts et tableaux sont rangés en cinq séries :
+Les cinq premières séries couvrent TO-H4 :
 - [Métastabilité et taux à temps fixe](controles/README.md)
 - [Discriminant à progression fixée](orbital/README.md)
 - [Audit du classement et intégration en horloge interne](audit/README.md)
 - [Détection aveugle et agrégation causale](detection/README.md)
 - [Reconstruction, filtrage et prédiction](filtrage/README.md)
 
-Python 3, NumPy, pandas, SciPy et scikit-learn. Installer les dépendances avec `python -m pip install -r 11_Temporalisation/requirements.txt` depuis la racine du dépôt, puis exécuter les scripts indiqués dans chaque série, depuis son dossier. Le [workflow manuel](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) régénère les tables. Les fichiers CSV sont des résultats simulés et les intervalles bootstrap ne couvrent que l'incertitude d'échantillonnage.
+Les contrôles suivants couvrent [TO-H5 : robustesse, calibration et valeur prédictive](TOH5/README.md).
+
+Python 3, NumPy, pandas, SciPy et scikit-learn. Installer les dépendances avec `python -m pip install -r 11_Temporalisation/requirements.txt` depuis la racine du dépôt, puis exécuter les scripts indiqués dans chaque série, depuis son dossier. Le [workflow manuel](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) régénère les tables. Les fichiers CSV sont des résultats simulés. Les intervalles bootstrap des contrôles multi-graines incluent aussi la variabilité des réalisations testées, mais pas toute l'incertitude du modèle.
 
 À J=0,6, D=0,20, epsilon=0,20, l'audit rapporte une moyenne de 14,571 contre 0,162 après classement au début de la mesure. Sans franchissement discret de la séparatrice : 15,285 contre 0,127. Par préparation initiale : 9,368 contre 5,309. Le conditionnement sur la survie n'est pas une comparaison à durée physique identique. Un franchissement discret ne prouve pas une transition engagée et peut manquer des recroisements.
 
@@ -53,7 +55,15 @@ Ces quatre problèmes sont distincts. La notation TO-H4a désigne l'identificati
 
 La détection utilise 512 trajectoires d'apprentissage et 7168 trajectoires de test (4096 + 3072), avec lectures répétées à différents niveaux de bruit. Le filtrage utilise 320 trajectoires physiques simulées (160 par intensité D), réutilisées pour les comparaisons de capteurs et de bruit ; 192 particules par trajectoire et 60 fenêtres.
 
-Les résultats sont conditionnels au modèle construit. L'estimation du nombre de classes, la robustesse à un mécanisme concurrent, un modèle transitoire causal, les témoins prédictifs autorégressifs et la convergence forte en temps interne restent à tester. Les simulations de filtrage sont en temps interne s (bruit multiplicatif), Euler–Maruyama, et non en temps physique additif ; le schéma de Milstein multidimensionnel complet n'est pas implémenté. Le protocole discret et bruité dépend de la cadence de lecture même si l'invariant idéal ne dépend pas de l'horloge.
+Les résultats sont conditionnels au modèle construit. L'estimation du nombre de classes, la robustesse à un mécanisme concurrent, un modèle transitoire causal, la convergence forte en temps interne restent à tester ; les témoins autorégressifs et latents ont depuis été étudiés dans TO-H5. Les simulations de filtrage sont en temps interne s (bruit multiplicatif), Euler–Maruyama, et non en temps physique additif ; le schéma de Milstein multidimensionnel complet n'est pas implémenté. Le protocole discret et bruité dépend de la cadence de lecture même si l'invariant idéal ne dépend pas de l'horloge.
+
+## Bilan corrigé : TO-H5
+
+La représentation explicite des contraintes améliore certaines prévisions dans le régime synthétique D=0,05, sigma=0,05 : +10,48 % face à AR et +7,64 % face à ExtraTrees sur 512 trajectoires réservées (une réalisation physique, 1536 particules). Toutefois le concurrent à deux log-taux latents persistants, appris sans les équations physiques, réduit le gain à +2,011 % [1,511 ; 2,594] (cinq réalisations par filtre, mêmes 512 trajectoires). Cet intervalle descriptif est entièrement dans la marge pratique de ±5 % : **la supériorité pratique de la structure organisationnelle spécifique n'est pas établie**. Le contrôle hors famille donne -1,083 % [-2,388 ; 0,243] sur 128 nouvelles trajectoires, deux réalisations par filtre. Aucun gain significatif dans ce stress. Il ne s'agit pas d'une réplication indépendante supplémentaire des 512 trajectoires.
+
+Les résultats de prédiction TO-H5 concernent les niveaux futurs bruités à un pas, avec score moyen des gains relatifs de RMSE par canal, à la différence des incréments latents des premiers tests TO-H4. La calibration de D reste insuffisante malgré l'amélioration du filtre auxiliaire. L'augmentation du nombre de particules et la normalisation log des poids améliorent l'inférence sans prouver sa convergence. Les résultats négatifs du filtre oracle ne démontrent pas une limite informationnelle fondamentale. L'ambiguïté D exp(-u) concerne la seule variation quadratique, pas nécessairement la vraisemblance complète.
+
+L'existence, l'identifiabilité, la reconstructibilité, la calibration, la prédictivité et l'utilité ne s'impliquent pas automatiquement. La portée explicative doit être distinguée de l'efficacité prédictive. Aucune réalisation physique indépendante, aucune prédiction cosmologique quantitative discriminante, aucune supériorité à budget égal n'est établie.
 
 ## Limites et prochaines étapes
 

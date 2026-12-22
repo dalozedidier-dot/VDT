@@ -36,7 +36,7 @@ Le [programme cosmologique](09_Cosmologie/README.md) propose de mesurer ce que l
 
 ## Extension : temporalisation organisationnelle
 
-Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine les relations de progression indépendantes d'une horloge commune. Les tests TO-H4 distinguent reconnaissance, reconstruction et détection. Le [bilan TO-H5](11_Temporalisation/TOH5/README.md) rapporte un gain prédictif conditionnel face à l'autorégression et à ExtraTrees, mais pas de supériorité pratique face à un modèle latent générique (gain +2,01 %, marge ±5 %). Calibration de D, détection des transitions et validation physique restent ouvertes. Cette extension ne constitue pas une validation cosmologique.
+Le [programme de temporalisation organisationnelle](11_Temporalisation/README.md) examine les relations de progression indépendantes d'une horloge commune. Les tests TO-H4 distinguent reconnaissance, reconstruction et détection. Le [bilan TO-H5](11_Temporalisation/TOH5/README.md) rapporte un gain prédictif conditionnel face à l'autorégression et à ExtraTrees, mais pas de supériorité pratique face à un modèle latent générique (gain +2,01 %, marge ±5 %). Le [contrôle d'alignement](11_Temporalisation/TOH5/alignement/README.md) confirme l'équivalence pratique à ±5 % à coût d'inférence rapproché (+2,08 %) et un avantage reconstructif sous modèle nominal (16,87 % sur u et 22,06 % sur v). Le [prolongement TO-H6](11_Temporalisation/TOH6/README.md) étudie le transfert interventionnel avec paramètres appris et la persistance d'une réorganisation médiée par l'activité après restauration des observables (témoin alpha=0). L'estimation de D depuis les seules observables reste insuffisamment calibrée. Ces résultats sont synthétiques : aucune validation physique ou cosmologique.
 
 ## Données de terrain et limites des comparaisons
 
@@ -59,6 +59,8 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 | [Agronomie](https://github.com/dalozedidier-dot/VDT/actions/workflows/agronomie.yml) | Classements sur des sites réservés | vdt-agronomie |
 | [Accessibilité](https://github.com/dalozedidier-dot/VDT/actions/workflows/accessibilite.yml) | Ordre des contacts observés | vdt-accessibilite |
 | [Temporalisation organisationnelle](https://github.com/dalozedidier-dot/VDT/actions/workflows/temporalisation.yml) | Simulations TO-H4, audit, détection et filtrage | vdt-temporalisation |
+| [TO-H5 : robustesse et prévision](https://github.com/dalozedidier-dot/VDT/actions/workflows/toh5.yml) | Calibration, prédiction et comparaison latente | vdt-toh5-replication |
+| [TO-H6 : alignement et interventions](https://github.com/dalozedidier-dot/VDT/actions/workflows/toh6.yml) | Reconstruction, diagnostic D, transfert interventionnel et transformation endogène | vdt-toh6-replication |
 | [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
 
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).

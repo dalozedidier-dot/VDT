@@ -1,0 +1,64 @@
+name: VDT · TO-H6 alignement et interventions
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  toh6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0
+      - name: Vérifier les sources
+        run: python -m compileall -q 11_Temporalisation/TOH5/alignement 11_Temporalisation/TOH6
+      - name: Alignement et robustesse fonctionnelle
+        working-directory: 11_Temporalisation/TOH5/alignement
+        run: |
+          python alignement.py
+          python modes.py
+          python stress.py
+      - name: Diagnostic modal et transfert interventionnel
+        working-directory: 11_Temporalisation/TOH6/interventions
+        run: |
+          python test_interventions.py ../../TOH5/alignement
+          python test_interventions.py ../../TOH5/alignement D
+      - name: Identification de D et transformation endogène
+        working-directory: 11_Temporalisation/TOH6/endogene
+        run: |
+          rm -f D_sigma.csv
+          python test_D.py
+          python endogene.py
+          python toh6_partiel.py
+          python - <<'PY'
+          import pandas as pd
+          a = pd.read_csv('../interventions/cca_modes.csv')
+          a.rename(columns={'cca_test':'correlation_scores_latent_et_reel','r_sum':'correlation_score_reel_u_plus_v','r_diff':'correlation_score_reel_v_moins_u'}).to_csv('cca_intitules_corriges.csv',index=False)
+          d = pd.read_csv('D_sigma.csv')
+          assert len(d) == 33 and not d.duplicated(['D','sigma','sigma_filtre','seed','horizon']).any()
+          e = pd.read_csv('endogene.csv')
+          assert len(e) == 108
+          assert (e.loc[e.alpha == 0,'ecart_absolu_z_sham'] == 0).all()
+          assert len(pd.read_csv('toh6_reponses.csv')) == 18
+          assert len(pd.read_csv('toh6_parametres.csv')) == 4
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vdt-toh6-replication
+          if-no-files-found: error
+          path: |
+            11_Temporalisation/TOH5/alignement/*.csv
+            11_Temporalisation/TOH5/alignement/*.npz
+            11_Temporalisation/TOH6/**/*.csv
+            11_Temporalisation/TOH6/**/*.npz

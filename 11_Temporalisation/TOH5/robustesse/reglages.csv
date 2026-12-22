@@ -1,0 +1,7 @@
+sigma,modele,param_p2,param_p3
+0.01,kalman,0.0001,1.0
+0.01,ema,0.5,1.0
+0.01,particules_taux,0.2,0.08
+0.05,kalman,0.0001,0.31622776601683794
+0.05,ema,0.2,1.0
+0.05,particules_taux,0.08,0.08

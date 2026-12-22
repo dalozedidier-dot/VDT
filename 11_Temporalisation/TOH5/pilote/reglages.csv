@@ -1,0 +1,3 @@
+sigma,best,seconds
+0.01,"{'AR': [('AR', 3, 100), ('AR', 3, 10)], 'Kalman': [('Kalman', 0.0001), ('Kalman', 0.1)], 'PF_taux': [('PF_taux', 0.15), ('PF_taux', 0.15)], 'reference_validation': [('AR', 3, 100), ('AR', 3, 10)]}",0.17754939600035868
+0.05,"{'AR': [('AR', 6, 10), ('AR', 6, 100)], 'Kalman': [('Kalman', 0.0001), ('Kalman', 0.1)], 'PF_taux': [('PF_taux', 0.15), ('PF_taux', 0.15)], 'reference_validation': [('AR', 6, 10), ('AR', 6, 100)]}",0.16678077100004884

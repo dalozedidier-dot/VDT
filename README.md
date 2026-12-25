@@ -2,6 +2,12 @@
 
 [Manuscrit de travail 0.9](08_Manuscript/VDT_v0.9.md) · [Protocoles et contrôles](07_Replication/V09.md)
 
+## Réseau enzymatique et sélection moléculaire
+
+[Résultats et réplication](15_Enzymes/) · [Complément scientifique](15_Enzymes/VDT_Resultats.pdf)
+
+Sur les trois parcours étudiés, l’indicateur de couverture n’améliore pas régulièrement la prévision de l’activité en fin de palier. Le test après restauration reste ouvert.
+
 ## Socle et versions antérieures
 
 *Historicité, continuité et renouvellement des possibilités du vivant*

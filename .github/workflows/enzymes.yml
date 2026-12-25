@@ -1,0 +1,32 @@
+name: VDT · Réseau enzymatique
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['15_Enzymes/**', '.github/workflows/enzymes.yml']
+  push:
+    branches: [main]
+    paths: ['15_Enzymes/**', '.github/workflows/enzymes.yml']
+permissions:
+  contents: read
+concurrency:
+  group: enzymes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r 15_Enzymes/requirements.txt
+      - run: python -m unittest discover -s 05_Code -v
+      - run: python -m unittest discover -s 15_Enzymes -v
+      - name: Recalculer depuis 4TU et comparer les 13 tables
+        run: python -X utf8 15_Enzymes/replication.py

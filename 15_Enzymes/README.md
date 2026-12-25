@@ -1,5 +1,7 @@
 # Épreuves du cadre VDT
 
+[Rectificatif et contrôles complémentaires](AUDIT.md)
+
 [Résultats en PDF](VDT_Resultats.pdf) · [Version Word](VDT_Resultats.docx) · [Méthodes et sources](LIRE.md)
 
 ## Ce que prédit la couverture

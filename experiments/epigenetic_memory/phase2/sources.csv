@@ -1,0 +1,9 @@
+file,url,sha256
+Data_s2.xlsx,https://pmc-oa-opendata.s3.amazonaws.com/PMC13295011.1/NIHMS2170334-supplement-Data_s2.xlsx,937b7ff04de985d8fe583119ec2d62fb035b9a5dc4307dc104b11ed07af42d9a
+Data_s6.xlsx,https://pmc-oa-opendata.s3.amazonaws.com/PMC13295011.1/NIHMS2170334-supplement-Data_s6.xlsx,08950ba4330246204bf47c3af59b6314e4d85e3d1fef87149f319cc89b323ca6
+Data_s8.xlsx,https://pmc-oa-opendata.s3.amazonaws.com/PMC13295011.1/NIHMS2170334-supplement-Data_s8.xlsx,755d168968325e5a95a63cd8b4b41f55c5709a66d9d8ed17634542a68946726c
+Data_s9.xlsx,https://pmc-oa-opendata.s3.amazonaws.com/PMC13295011.1/NIHMS2170334-supplement-Data_s9.xlsx,014edd00bf9f778d990a48ffbb1e563795d531ae362f62579e1d7132c65567ee
+Data_s10.xlsx,https://pmc-oa-opendata.s3.amazonaws.com/PMC13295011.1/NIHMS2170334-supplement-Data_s10.xlsx,47ca0602b1950d9a23c6b6c197163282f64023930549ae3258badd83c1f2b49d
+Data_s11.xlsx,https://pmc-oa-opendata.s3.amazonaws.com/PMC13295011.1/NIHMS2170334-supplement-Data_s11.xlsx,2d14bddac82bfdc973cad7e6760eb03a3396c246614d3fbc731e73a20f7924e7
+clones.txt,https://raw.githubusercontent.com/snagaraja13/colitis_memory/344d7a9a0083cdb87b9139c92244d36b82c9581e/ref/mouse_organoids.cleaned_clone_calls.txt,da477be0828e592f5582a5ff5e43032790e3efd66e697ca02819d627cdc9dc6d
+org.h5,https://api.data.igvf.org/matrix-files/IGVFFI1250KMMT/@@download/IGVFFI1250KMMT.h5,855ad0e3b85a653100bf0e786bf10002b39e7d9aff51c62977be42b14330fcad

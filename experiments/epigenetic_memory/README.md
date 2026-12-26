@@ -1,4 +1,6 @@
 # EPI-VDT • Mémoire inflammatoire
+[Phase 0.2 • Réanalyse régionale et audit clonal](phase2/README.md)
+
 Analyse exploratoire de huit séries GEO, dont deux superséries. Les 67 empreintes de sources.csv portent sur 17 matrices de métadonnées, 19 fichiers de comptage et les 2 048 premiers octets de 31 pistes BigWig. Les fichiers sources restent chez les auteurs.
 
 [PDF](EPI_VDT.pdf) · [Word](EPI_VDT.docx) · [Rapport scientifique](scientific_report.md) · [Plan et hypothèses](hypotheses.md) · [Résultats](results/) · [Données et empreintes](sources.csv)

@@ -25,12 +25,14 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
-      - run: python -m pip install -r experiments/epigenetic_memory/requirements.txt
+      - run: python -m pip install -r experiments/epigenetic_memory/phase2/requirements.txt
       - run: python -m unittest discover -s 05_Code -v
       - run: python -m unittest discover -s experiments/epigenetic_memory -v
+      - run: python -m unittest discover -s experiments/epigenetic_memory/phase2 -v
       - name: Réplication sur demande
         if: github.event_name == 'workflow_dispatch'
         working-directory: experiments/epigenetic_memory
         run: |
           python analyse.py "$RUNNER_TEMP/epi" recalcul --download
           python -c "import pathlib as p, pandas as d; [d.testing.assert_frame_equal(d.read_csv(f), d.read_csv(p.Path('recalcul')/f.name)) for f in p.Path('results').glob('*.csv')]"
+          python phase2/replication.py "$RUNNER_TEMP/epi" --download

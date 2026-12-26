@@ -1,10 +1,12 @@
 # Épreuves du cadre VDT
 
+[Annexe scientifique en PDF](VDT_Annexe.pdf) · [Annexe Word](VDT_Annexe.docx) · [Contrôles complémentaires](AUDIT.md)
+
 [Résultats en PDF](VDT_Resultats.pdf) · [Version Word](VDT_Resultats.docx) · [Méthodes et sources](LIRE.md)
 
 ## Ce que prédit la couverture
 
-Sur les données de [Kriukov et al.](https://doi.org/10.4121/0ef4bcb9-09e0-4a74-9fa1-21d467f951f4), deux parcours servent à ajuster les modèles et le troisième à les évaluer. Chaque série est réservée à tour de rôle. Avec un séjour de 60/13 min, le gain moyen de Brier atteint **−0,001887** à poids égal par parcours. Une valeur positive favoriserait la cinétique enrichie. Ce test porte sur l’activité en fin de palier. Les trois parcours ne suffisent pas à établir un avantage après récupération.
+Sur les données de [Kriukov et al.](https://doi.org/10.4121/0ef4bcb9-09e0-4a74-9fa1-21d467f951f4), deux parcours servent à ajuster les modèles et le troisième à les évaluer. Chaque série est réservée à tour de rôle. Avec un séjour de 60/13 min, le gain moyen de Brier atteint **−0,001887** à poids égal par parcours. Avec l’état initial simulé, le gain moyen vaut **−0,001857** au même seuil de 20 µM. Une valeur positive favoriserait la cinétique enrichie. Ce test porte sur l’activité en fin de palier. Les trois parcours ne suffisent pas à établir un avantage après récupération.
 
 | Question | Fichiers |
 |---|---|

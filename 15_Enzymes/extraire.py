@@ -117,3 +117,7 @@ for tag, pos in [
     df = pd.DataFrame({"t_min": a[:n], "Nd_mM": b[:n], "Tr_uM": c[:n], "lissage_uM": z})
     print(tag, df.isna().sum(), df.Tr_uM.corr(df.lissage_uM))
     df.to_csv(Path(__file__).with_name(tag + ".csv"), index=False)
+    if tag == "aller_retour":
+        levels = b[:n][np.r_[True, np.diff(b[:n]) != 0]]
+        up = [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+        np.testing.assert_allclose(levels, up + up[-2::-1], atol=1e-10, rtol=0)

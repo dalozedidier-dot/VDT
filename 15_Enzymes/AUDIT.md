@@ -1,8 +1,6 @@
-## Rectificatif et contrôles complémentaires
+## Contrôles complémentaires et versions des documents
 
-L’annexe décrit une lecture graphique de la figure 4a. La mention des séries Origin inexploitées vaut pour cette analyse seule. Le rapport de résultats exploite les colonnes du fichier Dataset15_Experimental data.opju du [dépôt 4TU](https://doi.org/10.4121/0ef4bcb9-09e0-4a74-9fa1-21d467f951f4). Ces deux lectures du même essai ne constituent pas deux réplications indépendantes. La chronologie de rédaction reste à établir.
-
-Page 2 du rapport, lire « protocole de perte, de retour confirmé et de seconde épreuve commune » à la place du renvoi aux sections 11 et 12, absent de l’annexe en dix sections. Les données servent ici à prévoir une activité en fin de palier. Elles ne permettent pas de conclure à une mémoire après restauration.
+L’annexe révisée et le rapport distinguent les mesures extraites de Nd, Nd@2 et Nd@3 de la lecture graphique de la figure 4a. Le graphique et Nd@3 décrivent le même parcours du [dépôt 4TU](https://doi.org/10.4121/0ef4bcb9-09e0-4a74-9fa1-21d467f951f4). Les sections 11 et 12 de l’annexe révisée définissent le protocole après récupération et la règle de décision. Seule l’activité de fin de palier est évaluée sur ces séries.
 
 La colonne B de Nd@3 donne successivement 0, 0,05, 0,1, 0,2, 0,3, 0,4, 0,5, 0,6 et 0,7 mM, puis les mêmes valeurs en sens inverse. Le script extraire.py vérifie les 17 paliers à chaque extraction.
 

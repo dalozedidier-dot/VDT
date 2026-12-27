@@ -1,0 +1,6 @@
+name,doi,url,algorithm,checksum
+cells,10.35097/1969,https://radar.kit.edu/radar-backend/archives/CoNQplSNoVeXExyV/versions/1/content,sha256,5bb11e1a1d3eb5d8a13585bf32a9cfefcf34b94a488b5e0727994861f98d272e
+7808385.zip,10.5281/zenodo.7808385,https://zenodo.org/api/records/7808385/files/Nalecz-Jawecki_et_al--Source_Data.zip/content,md5,4aef737b263424dbdb06e15f827ccad2
+15282876.zip,10.5281/zenodo.15282876,https://zenodo.org/api/records/15282876/files/Nalecz-Jawecki_et_al--Source_Data.zip/content,md5,7bc501d2a9d5597c1fcb2e4c155337ac
+cee0.csv,10.5281/zenodo.22899112,https://zenodo.org/api/records/22899112/files/data_amf_root_colonization_percent_2019_2022_cee.csv/content,md5,9e0d1722c1a6c59e416a159ebe421f2e
+cee1.csv,10.5281/zenodo.22899112,https://zenodo.org/api/records/22899112/files/data_plant_traits_2018_2019_2022_cee.csv/content,md5,b2efe0a7674b460115eb306c72cf1379

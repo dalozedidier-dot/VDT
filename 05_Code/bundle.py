@@ -5,7 +5,6 @@ import json
 import math
 import os
 import platform
-import re
 import shutil
 import subprocess
 import sys
@@ -39,6 +38,26 @@ def inventory(folder):
             and '__pycache__' not in f.parts}
 
 
+def archive_paths(names):
+    paths = {}
+    for name in names:
+        if not name or name == '.gitignore':
+            continue
+        if name.startswith('.github/workflows/'):
+            target = 'execution/workflows/' + name.removeprefix('.github/workflows/')
+        else:
+            check(not name.startswith(('execution/', 'bundle/')) and
+                  name != 'SHA256SUMS.json', 'Reserved archive path: ' + name)
+            target = name
+        paths[name] = target
+    return paths
+
+
+def check_coverage(paths, manifest):
+    missing = sorted(set(paths.values()) - set(manifest))
+    check(not missing, 'Missing tracked files: ' + ', '.join(missing))
+
+
 def verify(folder):
     manifest = json.loads((folder/'SHA256SUMS.json').read_text('utf8'))
     check(manifest == inventory(folder), 'Archive integrity')
@@ -64,13 +83,11 @@ def build():
     fresh = dst/'execution'
     fresh.mkdir(parents=True)
     names = subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
-    for name in names:
-        if not re.match(r'^([0-9]{2}_\w+/|README\.md$|VDT_v0\.8\.pdf$|requirements\.txt$)',name):
-            continue
-        target = dst/name
+    paths = archive_paths(names)
+    for name, relative in paths.items():
+        target = dst/relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT/name, target)
-    shutil.copytree(ROOT/'.github/workflows', fresh/'workflows')
     for name in ('offline.json','hypotheses.json','tests.log'):
         shutil.copyfile(ROOT/name,fresh/name)
     log = (fresh/'tests.log').read_text('utf8')
@@ -101,7 +118,9 @@ def build():
         archived=['06_Results/run.json','06_Results/observations.json','06_Results/catalogue.csv'],
         comparison_absolute_tolerance=1e-12, comparison='passed'))
     (fresh/'environment.txt').write_bytes(subprocess.check_output([sys.executable,'-m','pip','list','--format=freeze']))
-    (dst/'SHA256SUMS.json').write_text(json.dumps(inventory(dst),indent=2)+'\n','utf8')
+    manifest = inventory(dst)
+    check_coverage(paths, manifest)
+    (dst/'SHA256SUMS.json').write_text(json.dumps(manifest,indent=2)+'\n','utf8')
     verify(dst)
     with open(os.getenv('GITHUB_STEP_SUMMARY',os.devnull),'a',encoding='utf8') as f:
         print('VDT · 270 fiches · H1 à H7 · Gaia, Euclid, DESI, Roman et Rubin',file=f)

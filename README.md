@@ -82,3 +82,5 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 | [Archive de réplication](https://github.com/dalozedidier-dot/VDT/actions/workflows/archive.yml) | Dossier scientifique et vérification du ZIP publié | vdt-complet |
 
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).
+
+[Audit de reproductibilité, résultats et limites](audit/Audit.md)

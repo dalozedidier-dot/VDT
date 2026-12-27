@@ -1,0 +1,10 @@
+Interval | delta_DM_obs | delta_DM_recon (trap) | relative | approx sigma
+------------------------------------------------------------
+0.510-0.706 |   3.763 |   4.049 |  -7.07% | 1.18
+0.706-0.934 |   4.225 |   4.229 |  -0.09% | 0.02
+0.934-1.321 |   6.025 |   6.157 |  -2.14% | 0.37
+1.321-1.484 |   2.911 |   2.200 |  32.32% | 0.86
+1.484-2.330 |   8.476 |   9.073 |  -6.58% | 0.64
+
+Note: This is an elementary check. Full covariance and better reconstruction needed for rigorous tests.
+Download exact files from CobayaSampler/bao_data for production use.

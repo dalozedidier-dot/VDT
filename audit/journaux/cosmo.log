@@ -1,0 +1,18 @@
+test_alignment (test_cosmo.Tests.test_alignment) ... ok
+test_archives (test_cosmo.Tests.test_archives) ... ok
+test_article (test_cosmo.Tests.test_article) ... ok
+test_asymmetry (test_cosmo.Tests.test_asymmetry) ... ok
+test_bad_covariance (test_cosmo.Tests.test_bad_covariance) ... ok
+test_bias (test_cosmo.Tests.test_bias) ... ok
+test_duplicate (test_cosmo.Tests.test_duplicate) ... ok
+test_linear_exact (test_cosmo.Tests.test_linear_exact) ... ok
+test_noise (test_cosmo.Tests.test_noise) ... ok
+test_omissions (test_cosmo.Tests.test_omissions) ... ok
+test_permutation (test_cosmo.Tests.test_permutation) ... ok
+test_power (test_cosmo.Tests.test_power) ... ok
+test_shared_endpoints (test_cosmo.Tests.test_shared_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.909s
+
+OK

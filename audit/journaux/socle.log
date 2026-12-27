@@ -1,0 +1,34 @@
+test_h1 (test_extension.Hypotheses.test_h1) ... ok
+test_h2 (test_extension.Hypotheses.test_h2) ... ok
+test_h3 (test_extension.Hypotheses.test_h3) ... ok
+test_h4 (test_extension.Hypotheses.test_h4) ... ok
+test_h5 (test_extension.Hypotheses.test_h5) ... ok
+test_h6 (test_extension.Hypotheses.test_h6) ... ok
+test_h7 (test_extension.Hypotheses.test_h7) ... ok
+test_invalid_timing (test_extension.Hypotheses.test_invalid_timing) ... ok
+test_leakage (test_extension.Hypotheses.test_leakage) ... ok
+test_nan (test_extension.Hypotheses.test_nan) ... ok
+test_ambiguity (test_extension.Sources.test_ambiguity) ... ok
+test_mask (test_extension.Sources.test_mask) ... ok
+test_observed (test_extension.Sources.test_observed) ... ok
+test_register (test_extension.Sources.test_register) ... ok
+test_axial (test_sky.SpatialTests.test_axial) ... ok
+test_duplicates (test_sky.SpatialTests.test_duplicates) ... ok
+test_invalid (test_sky.SpatialTests.test_invalid) ... ok
+test_order (test_sky.SpatialTests.test_order) ... ok
+test_actions (test_vdt.Tests.test_actions) ... ok
+test_bad_kernel (test_vdt.Tests.test_bad_kernel) ... ok
+test_conjecture (test_vdt.Tests.test_conjecture) ... ok
+test_dates (test_vdt.Tests.test_dates) ... ok
+test_decision (test_vdt.Tests.test_decision) ... ok
+test_enumeration (test_vdt.Tests.test_enumeration) ... ok
+test_examples (test_vdt.Tests.test_examples) ... ok
+test_exit (test_vdt.Tests.test_exit) ... ok
+test_predictors (test_vdt.Tests.test_predictors) ... ok
+test_threshold (test_vdt.Tests.test_threshold) ... ok
+test_time (test_vdt.Tests.test_time) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.579s
+
+OK

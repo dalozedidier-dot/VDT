@@ -1,0 +1,4 @@
+                       n  dof  mag_per_10pp        se        lo        hi         p       chi2  power80_approx  information_ratio
+case                                                                                                                             
+background_reference  19   13      0.201384  0.176112 -0.143796  0.546565  0.252832   7.460426        0.493467           0.169054
+extended_reference    50   43      0.103035  0.106741 -0.106177  0.312247  0.334403  55.581282        0.299088           0.099875

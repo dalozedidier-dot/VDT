@@ -1,0 +1,6 @@
+      controls  cut species    n     base  history  polynomial  history_gain  polynomial_gain
+        season 2010     all 3234 0.101126 0.095764    0.095821      0.005361        -0.000056
+        season 2015     all 2046 0.102101 0.097467    0.097536      0.004634        -0.000068
+     temp+rain 2010     all 3114 0.098665 0.093591    0.093707      0.005074        -0.000116
+     temp+rain 2015     all 1926 0.098285 0.094510    0.094633      0.003775        -0.000123
+temp+rain+ndvi 2010     all 1824 0.101056 0.095123    0.095265      0.005933        -0.000142

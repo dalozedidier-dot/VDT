@@ -1,0 +1,37 @@
+test_attente (test_enzymes.Chimie.test_attente) ... ok
+test_dependance (test_enzymes.Chimie.test_dependance) ... ok
+test_energie (test_enzymes.Chimie.test_energie) ... ok
+test_etat (test_enzymes.Chimie.test_etat) ... ok
+test_grille (test_enzymes.Chimie.test_grille) ... ok
+test_impossible (test_enzymes.Chimie.test_impossible) ... ok
+test_inhibiteur_total (test_enzymes.Chimie.test_inhibiteur_total) ... ok
+test_invalide (test_enzymes.Chimie.test_invalide) ... ok
+test_panel (test_enzymes.Chimie.test_panel) ... ok
+test_plages (test_enzymes.Chimie.test_plages) ... ok
+test_production (test_enzymes.Chimie.test_production) ... ok
+test_solveurs (test_enzymes.Chimie.test_solveurs) ... ok
+test_bilan (test_enzymes.Ions.test_bilan) ... ok
+test_continuite (test_enzymes.Ions.test_continuite) ... ok
+test_fausse_archive (test_enzymes.Ions.test_fausse_archive) ... ok
+test_impulsions (test_enzymes.Ions.test_impulsions) ... ok
+test_integration_independante (test_enzymes.Ions.test_integration_independante) ... ok
+test_invalides (test_enzymes.Ions.test_invalides) ... ok
+test_sans_nd (test_enzymes.Ions.test_sans_nd) ... ok
+test_calibration_sans_fuite (test_enzymes.Previsions.test_calibration_sans_fuite) ... ok
+test_exclusions (test_enzymes.Previsions.test_exclusions) ... ok
+test_rotation (test_enzymes.Previsions.test_rotation) ... ok
+test_scores (test_enzymes.Previsions.test_scores) ... ok
+test_seuils (test_enzymes.Previsions.test_seuils) ... ok
+test_absence (test_enzymes.Selection.test_absence) ... ok
+test_censure (test_enzymes.Selection.test_censure) ... ok
+test_horizon (test_enzymes.Selection.test_horizon) ... ok
+test_inconnue (test_enzymes.Selection.test_inconnue) ... ok
+test_invalides (test_enzymes.Selection.test_invalides) ... ok
+test_kong (test_enzymes.Selection.test_kong) ... ok
+test_temps (test_enzymes.Selection.test_temps) ... ok
+test_troncature (test_enzymes.Selection.test_troncature) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.393s
+
+OK

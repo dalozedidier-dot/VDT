@@ -1,0 +1,13 @@
+test_article (test_acceleration.Consistency.test_article) ... ok
+test_breakdown (test_acceleration.Consistency.test_breakdown) ... ok
+test_coasting (test_acceleration.Consistency.test_coasting) ... ok
+test_growth (test_acceleration.Consistency.test_growth) ... ok
+test_homogeneous_dust (test_acceleration.Consistency.test_homogeneous_dust) ... ok
+test_resolution (test_acceleration.Consistency.test_resolution) ... ok
+test_solution (test_acceleration.Consistency.test_solution) ... ok
+test_step (test_acceleration.Consistency.test_step) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.132s
+
+OK

@@ -1,0 +1,12 @@
+TOH6 stored output checks OK
+Roman True Rubin 743 747 True ['rubin.json']
+socle 29
+acc 8
+cosmo 13
+enzmain 32
+enz2 34
+epi1 14
+epi2 11
+distinct 109
+controleVDT\05_Code\convert.mjs OK
+controleVDT\14_Batteries\analyse.cjs OK

@@ -1,0 +1,19 @@
+test_H1 (test_epi.Tests.test_H1) ... ok
+test_H2 (test_epi.Tests.test_H2) ... ok
+test_H3 (test_epi.Tests.test_H3) ... ok
+test_H4 (test_epi.Tests.test_H4) ... ok
+test_H5 (test_epi.Tests.test_H5) ... ok
+test_H6 (test_epi.Tests.test_H6) ... ok
+test_bad_probabilities (test_epi.Tests.test_bad_probabilities) ... ok
+test_bad_weights (test_epi.Tests.test_bad_weights) ... ok
+test_counts (test_epi.Tests.test_counts) ... ok
+test_headers (test_epi.Tests.test_headers) ... ok
+test_leak (test_epi.Tests.test_leak) ... ok
+test_missing (test_epi.Tests.test_missing) ... ok
+test_results (test_epi.Tests.test_results) ... ok
+test_sources (test_epi.Tests.test_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.109s
+
+OK

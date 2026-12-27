@@ -1,0 +1,16 @@
+test_absence (test_phase2.Tests.test_absence) ... ok
+test_censure (test_phase2.Tests.test_censure) ... ok
+test_chevauchement (test_phase2.Tests.test_chevauchement) ... ok
+test_equivalence (test_phase2.Tests.test_equivalence) ... ok
+test_externe (test_phase2.Tests.test_externe) ... ok
+test_maintien (test_phase2.Tests.test_maintien) ... ok
+test_resultats (test_phase2.Tests.test_resultats) ... ok
+test_retour (test_phase2.Tests.test_retour) ... ok
+test_temps (test_phase2.Tests.test_temps) ... ok
+test_unites (test_phase2.Tests.test_unites) ... ok
+test_variance (test_phase2.Tests.test_variance) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.484s
+
+OK

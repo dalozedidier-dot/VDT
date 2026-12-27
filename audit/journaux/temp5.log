@@ -1,0 +1,33 @@
+finished 0.03
+finished 0.1
+finished 0.2
+  D   dt  sigma  k    n  windows  balanced_accuracy   ci_low  ci_high      AUC
+0.2 0.01   0.00  1 1024       16           0.907176 0.895977 0.916815 0.952864
+0.2 0.01   0.00  3 1024       14           0.900112 0.887925 0.910983 0.942963
+0.2 0.01   0.00  5 1024       12           0.895156 0.882326 0.907132 0.935039
+0.2 0.01   0.01  1 1024       16           0.893964 0.883591 0.903395 0.950359
+0.2 0.01   0.01  3 1024       14           0.899280 0.887396 0.910083 0.942278
+0.2 0.01   0.01  5 1024       12           0.894567 0.881677 0.906563 0.934737
+0.2 0.01   0.05  1 1024       16           0.671226 0.665622 0.676743 0.831129
+0.2 0.01   0.05  3 1024       14           0.840830 0.829983 0.850272 0.939505
+0.2 0.01   0.05  5 1024       12           0.881904 0.869175 0.892932 0.933267
+  D   dt  sigma  k      truth  tolerance  events  predicted  matched  precision   recall  median_delay
+0.2 0.01   0.00  1 hysteresis          2     100        433       44   0.101617 0.440000           1.0
+0.2 0.01   0.00  3 hysteresis          2      95        249       19   0.076305 0.200000           2.0
+0.2 0.01   0.00  5 hysteresis          2      85        168        4   0.023810 0.047059           1.5
+0.2 0.01   0.01  1 hysteresis          2     100       1005       46   0.045771 0.460000           1.0
+0.2 0.01   0.01  3 hysteresis          2      95        286       21   0.073427 0.221053           2.0
+0.2 0.01   0.01  5 hysteresis          2      85        183        6   0.032787 0.070588           2.0
+0.2 0.01   0.05  1 hysteresis          2      99       3526       51   0.014464 0.515152           0.0
+0.2 0.01   0.05  3 hysteresis          2      92       1930       21   0.010881 0.228261           2.0
+0.2 0.01   0.05  5 hysteresis          2      82        569        5   0.008787 0.060976           2.0
+   D   dt  sigma  k      truth  tolerance  events  predicted  matched  precision  recall  median_delay
+0.03 0.01   0.00  1 hysteresis          2       0          0        0        NaN     NaN           NaN
+0.03 0.01   0.00  3 hysteresis          2       0          0        0        NaN     NaN           NaN
+0.03 0.01   0.00  5 hysteresis          2       0          0        0        NaN     NaN           NaN
+0.03 0.01   0.01  1 hysteresis          2       0        246        0        0.0     NaN           NaN
+0.03 0.01   0.01  3 hysteresis          2       0          0        0        NaN     NaN           NaN
+0.03 0.01   0.01  5 hysteresis          2       0          0        0        NaN     NaN           NaN
+0.03 0.01   0.05  1 hysteresis          2       0       3291        0        0.0     NaN           NaN
+0.03 0.01   0.05  3 hysteresis          2       0       1635        0        0.0     NaN           NaN
+0.03 0.01   0.05  5 hysteresis          2       0        165        0        0.0     NaN           NaN

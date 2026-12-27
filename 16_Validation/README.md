@@ -4,6 +4,8 @@ La comparaison porte sur la capacité mesurée lors des contrôles de batteries 
 
 ![Erreurs absolues moyennes par modèle dans les deux domaines](comparaison.png)
 
+**Le gain observé sur la première étude ERK ne garantit pas une bonne prévision ailleurs.** Sur les six dates de la seconde archive, la prévision la plus précise en moyenne consiste à garder le dernier niveau observé. La figure ci-dessus représente seulement les validations internes par groupes.
+
 ## Ce que mesure le test
 
 À partir de quatre observations consécutives, le modèle historique reçoit la dernière valeur, le temps et trois variations signées. Le modèle enrichi reçoit aussi la somme des valeurs absolues des variations et la différence entre cette somme et la valeur absolue du déplacement net. Une suite de hausses et de baisses qui se compensent donne un excès positif. Ces variables sont entièrement calculables à partir des données du premier modèle. Le gain éventuel mesure donc l’intérêt de cette transformation pour une régression linéaire régularisée.
@@ -41,6 +43,25 @@ La régression enrichie réduit l’erreur de 4,21 % par rapport à la régressi
 
 [Effectifs](results/erk_counts.csv) · [Fichiers](results/erk_groups.csv) · [Plis](results/erk_scores.csv) · [Intervalle](results/erk_interval.csv)
 
+## Transfert sans réajustement vers une seconde étude ERK
+
+Les modèles sont ajustés une fois sur les 81 fichiers de la première étude, puis appliqués aux [acquisitions de la seconde archive](https://doi.org/10.5281/zenodo.15282876). Les expériences portent sur deux lignées, STE1 et BEAS2B. Les six dates partagent le même calendrier de 59 impulsions. Les 48 puits ne constituent donc pas 48 protocoles indépendants. La seconde étude implique notamment la même équipe. Il s’agit d’un transfert entre archives, sans réplication indépendante par un autre laboratoire.
+
+Le programme utilise les fichiers de suivi nucléaire indiqués dans les métadonnées et convertit les secondes en minutes. Sur 2 878 654 observations au moment d’une impulsion, 1 894 950 satisfont les conditions temporelles et 1 516 630 sont aussi isolées. Ces dernières proviennent de 342 385 identifiants locaux de suivi. Une trajectoire peut être fragmentée. Les identifiants ne dénombrent donc pas des cellules indépendantes. Les 48 entrées ont été lues pendant le téléchargement avec vérification de leur CRC, puis l’empreinte MD5 de l’archive complète et les six fichiers de métadonnées ont été contrôlés.
+
+| Prévision | Erreur absolue moyenne |
+|---|---:|
+| Persistance de la dernière mesure | 0,102912 |
+| État actuel et temps | 0,186207 |
+| Dernière variation ajoutée | 0,190105 |
+| Trois variations signées | 0,185746 |
+| Trois variations et trajet | 0,176138 |
+| Arbres sur les variables historiques | 0,170177 |
+
+Les erreurs sont moyennées par puits puis par date, avec huit puits par date. Le gain de 0,009608 face à la régression historique est positif sur quatre dates sur six. Pourtant, la persistance devance les cinq modèles ajustés à chacune des six dates en moyenne et dans 46 puits sur 48. Les conditions de mesure, les lignées et la sélection des fenêtres peuvent modifier la distribution des signaux. Ces données ne permettent pas d’isoler la cause de cet échec de transfert. La priorité est de tester cette explication sur une troisième étude sans optimiser les modèles sur ces six dates.
+
+[Effectifs par puits](results/transfer_counts.csv) · [Erreurs par puits](results/transfer_wells.csv) · [Résultats par date](results/transfer_dates.csv)
+
 ## Contrôles exploratoires
 
 La séparation principale utilise le chemin complet trié dans l’archive, puis son indice modulo cinq à partir de zéro. Des positions issues d’une même répétition peuvent donc partager le même contexte entre apprentissage et test. Un second calcul réserve à tour de rôle chacune des trois familles de stimulation. Les erreurs de la régression enrichie sont alors de 0,09438, 0,07741 et 0,06443 pour les familles binaire, intervalle minimal et intervalle libre. Les arbres obtiennent respectivement 0,09478, 0,08201 et 0,06552. Le classement dépend de la séparation. Trois familles ne permettent pas d’établir une supériorité générale.
@@ -61,6 +82,10 @@ Pour la colonisation, la différence entre une et zéro sécheresse antérieure 
 
 [Plan](results/konza_design.csv) · [Demi-blocs](results/konza_halfblocks.csv) · [Contrastes](results/konza_pairs.csv)
 
+## Vérification indépendante des régressions
+
+À partir des fenêtres extraites, [direct.py](direct.py) recalcule les indicateurs, centre et réduit les variables sur les seuls groupes d’apprentissage et résout les équations normales de Ridge avec NumPy. L’écart absolu maximal entre les erreurs moyennes ainsi obtenues et les tables publiées est inférieur à 5 × 10⁻¹³ pour les 67 programmes et les 81 fichiers. Ce contrôle vérifie les ajustements à partir des mêmes fenêtres. Il ne valide pas indépendamment le choix du signal. Une seconde extraction KIT a reproduit les quatre tableaux principaux octet pour octet.
+
 ## Questions ouvertes
 
 Les tests examinent la prévision d’une variation. L’expérience de restauration, la comparaison à un modèle mécaniste complet et le pouvoir prédictif sur un ensemble d’interventions futures restent ouverts. Pour l’[actine](https://pmc.ncbi.nlm.nih.gov/articles/PMC6398476/) et les [intégrines](https://pmc.ncbi.nlm.nih.gov/articles/PMC3615084/), la recherche n’a pas identifié de table individuelle exploitable comprenant les unités initiales, les pertes et les ruptures. Le [critère de sélection](../15_Enzymes/selection.py) reste à confronter à ces données. Aucun nouveau parcours enzymatique indépendant n’a été validé dans cette extension.
@@ -79,6 +104,8 @@ python konza.py ../../donnees_vdt recalcul
 python controls.py ../../donnees_vdt recalcul
 python ablation.py ../../donnees_vdt recalcul
 python transfert.py ../../donnees_vdt recalcul
+python direct.py ../../donnees_vdt recalcul
+python compare.py recalcul
 ~~~
 
 Le graphique reprend les tableaux publiés. Sa génération facultative utilise graphique.py et Matplotlib 3.11.1. Les scripts ne redistribuent aucune archive brute.

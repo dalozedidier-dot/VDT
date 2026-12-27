@@ -66,3 +66,37 @@ class Audit(unittest.TestCase):
         self.assertEqual(set(a.family),{'binary','gap','interval'})
         self.assertEqual(a.group.nunique(),81)
         self.assertEqual(len(a),81)
+
+    def test_comparison(self):
+        from compare import verify
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            a=Path(tmp)/'a'
+            b=Path(tmp)/'b'
+            a.mkdir()
+            b.mkdir()
+            (a/'x.csv').write_text('x\n1\n')
+            with self.assertRaises(ValueError):verify(a,b)
+            (b/'x.csv').write_text('x\n2\n')
+            with self.assertRaises(AssertionError):verify(a,b)
+
+    def test_transfer_groups(self):
+        a=self.csv('transfer_counts')
+        self.assertEqual(len(a),48)
+        self.assertEqual(a.group.nunique(),48)
+        self.assertTrue((a.used<=a.isolated).all())
+        self.assertTrue((a.retained<=a.tracks).all())
+        self.assertTrue((a.used>0).all())
+        dates=a.group.str.split('/').str[0]
+        self.assertEqual(dates.nunique(),6)
+        self.assertTrue((dates.value_counts()==8).all())
+
+    def test_transfer_estimate(self):
+        a=self.csv('transfer_wells')
+        b=self.csv('transfer_dates')
+        self.assertEqual(set(a.group),set(self.csv('transfer_counts').group))
+        estimates=a.groupby(a.group.str.split('/').str[0]).mean(numeric_only=True)
+        for key in ['persistence','present','recent','history','enriched','trees','gain']:
+            np.testing.assert_allclose(estimates[key],b[key].iloc[:-1])
+            self.assertAlmostEqual(estimates[key].mean(),b[key].iloc[-1])
+        np.testing.assert_allclose(a.history-a.enriched,a.gain,atol=1e-12)

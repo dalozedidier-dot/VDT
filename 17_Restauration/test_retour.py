@@ -1,7 +1,10 @@
 from mecanisme import *
 from bornes import margin
 import unittest
+from pathlib import Path
 from scipy.integrate import solve_ivp
+
+HERE = Path(__file__).resolve().parent
 
 class Tests(unittest.TestCase):
     def test_equilibrium(self):
@@ -37,28 +40,28 @@ class Tests(unittest.TestCase):
         self.assertLess(margin(.78,.76,.06),0)
 
     def test_actual(self):
-        a=pd.read_csv('trajectoires.csv')
+        a=pd.read_csv(HERE / 'trajectoires.csv')
         self.assertEqual(len(a),35)
         self.assertLess(abs(a.delta).max(),1e-7)
         self.assertLess(abs(a.balance_error).max(),1e-9)
         np.testing.assert_allclose(a.full-a.reduced,a.delta,atol=1e-12)
 
     def test_split(self):
-        b=pd.read_csv('brier.csv')
+        b=pd.read_csv(HERE / 'brier.csv')
         self.assertTrue(((b.ntrain+b.ntest)==33).all())
         self.assertEqual(b.groupby('threshold').ntest.sum().tolist(),[33]*4)
         self.assertAlmostEqual(b[b.threshold==20].gain.mean(),-.001856665,places=8)
         np.testing.assert_allclose(b.full,b.reduced,atol=1e-9,rtol=0)
 
     def test_wash(self):
-        a=pd.read_csv('panel_retour.csv')
+        a=pd.read_csv(HERE / 'panel_retour.csv')
         self.assertFalse(a.duplicated(['wash_min','rt_min','dose_mM']).any())
         self.assertEqual(len(a),1224)
         np.testing.assert_allclose(a.nd_uM,1000*(-np.expm1(-30/a.rt_min))*np.exp(-a.wash_min/a.rt_min),atol=1e-10)
         self.assertLess(a.groupby(['rt_min','dose_mM']).naive.std().max(),1e-8)
 
     def test_equivalence_legacy(self):
-        a=pd.read_csv('panel_retour.csv').query('wash_min==30')
+        a=pd.read_csv(HERE / 'panel_retour.csv').query('wash_min==30')
         b=pd.read_csv(BASE/'kriukov12B.csv')
         d=a[a.dose_mM==1].sort_values('rt_min')
         np.testing.assert_allclose(d.tr_uM,b.tr90,atol=1e-7)
@@ -66,8 +69,8 @@ class Tests(unittest.TestCase):
         np.testing.assert_allclose(a[a.dose_mM!=1].assign(hit=lambda r:r.exposed>=20).groupby('rt_min').hit.mean(),b.couverture)
 
     def test_panel(self):
-        a=pd.read_csv('panel_retour.csv')
-        s=pd.read_csv('sensibilite_retour.csv')
+        a=pd.read_csv(HERE / 'panel_retour.csv')
+        s=pd.read_csv(HERE / 'sensibilite_retour.csv')
         self.assertEqual(len(s),48)
         for r in s.itertuples():
             d=a[(a.wash_min==r.wash_min)&(a.deviation<=r.tolerance)&(a.drift<=.1)]

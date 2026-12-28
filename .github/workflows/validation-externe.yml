@@ -1,0 +1,26 @@
+name: VDT · Validation externe
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['16_Validation/**', '.github/workflows/validation-externe.yml']
+  push:
+    branches: [main]
+    paths: ['16_Validation/**', '.github/workflows/validation-externe.yml']
+permissions:
+  contents: read
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 16_Validation
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v

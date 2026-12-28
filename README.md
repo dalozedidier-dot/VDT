@@ -2,6 +2,10 @@
 
 [Manuscrit de travail 0.9](08_Manuscript/VDT_v0.9.md) · [Protocoles et contrôles](07_Replication/V09.md)
 
+## Validation sur de nouvelles données
+
+[Comparaisons sur les batteries du KIT, les trajectoires ERK et les parcelles de Konza](16_Validation/README.md) · [Protocole](16_Validation/protocole.md) · [Résultats détaillés](16_Validation/results/)
+
 ## Réseau enzymatique et sélection moléculaire
 
 [Résultats et réplication](15_Enzymes/) · [Complément scientifique](15_Enzymes/VDT_Resultats.pdf)

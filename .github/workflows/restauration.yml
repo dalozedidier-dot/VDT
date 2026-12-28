@@ -24,4 +24,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r ../15_Enzymes/requirements.txt
       - run: python -m unittest -v
+      - name: Tester depuis la racine du dépôt
+        working-directory: .
+        run: python -m unittest discover -s 17_Restauration -v
       - run: python verifier.py

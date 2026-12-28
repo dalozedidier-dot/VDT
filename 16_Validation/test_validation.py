@@ -1,6 +1,9 @@
 import unittest
+from pathlib import Path
 from validation import *
 from controls import families
+
+HERE = Path(__file__).resolve().parent
 
 class Chronology(unittest.TestCase):
     def trace(self):
@@ -69,21 +72,21 @@ class Tables(unittest.TestCase):
     def test_outputs(self):
         for k in ['kit','erk']:
             with self.subTest(k=k):
-                g=pd.read_csv(f'results/{k}_groups.csv')
-                c=pd.read_csv(f'results/{k}_counts.csv')
-                s=pd.read_csv(f'results/{k}_scores.csv')
+                g=pd.read_csv(HERE / f'results/{k}_groups.csv')
+                c=pd.read_csv(HERE / f'results/{k}_counts.csv')
+                s=pd.read_csv(HERE / f'results/{k}_scores.csv')
                 self.assertEqual(g.n.sum(),c.used.sum())
                 self.assertEqual(g.group.nunique(),len(g))
                 self.assertEqual(set(g.fold),set(range(5)))
                 self.assertAlmostEqual(g.gain.mean(),s.gain.iloc[-1])
                 np.testing.assert_allclose(g.gain,g.history-g.enriched,atol=1e-10)
     def test_kit(self):
-        c=pd.read_csv('results/kit_counts.csv')
+        c=pd.read_csv(HERE / 'results/kit_counts.csv')
         self.assertEqual(len(c),228)
         self.assertTrue((c.groupby('group').size()==3).all())
         self.assertTrue((c.used<=c.checks).all())
     def test_konza(self):
-        h=pd.read_csv('results/konza_design.csv')
+        h=pd.read_csv(HERE / 'results/konza_design.csv')
         self.assertEqual(h.plots.sum(),24)
         self.assertTrue((h.groupby('halfblock').size()==1).all())
 

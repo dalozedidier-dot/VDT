@@ -84,3 +84,5 @@ Ouvrir le workflow voulu et choisir **Run workflow** pour lancer uniquement ce c
 Les changements du code et des données déclenchent les analyses concernées. Pour préparer une archive après une nouvelle analyse, lancer le workflow de réplication sur le commit voulu. [Consulter les règles de déclenchement et vérifier l’archive](07_Replication/README.md).
 
 [Audit de reproductibilité, résultats et limites](audit/Audit.md)
+
+[Cinétique, retour après rinçage et limites du test de sélection](17_Restauration/README.md)
